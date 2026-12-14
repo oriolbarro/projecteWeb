@@ -1,5 +1,9 @@
 # LOG del procés
 
+## 2026-12-14 — Dia i nit a la portada
+- Tret l'imant del scroll. Cada secció alterna dia i nit amb una franja que escombra la pàgina i el globus alhora; vegeu `docs/loops/01-portada-scroll.md`.
+- Revisió registrada: captures automàtiques en escriptori i mòbil. La validació visual final queda pendent d'Oriol.
+
 ## 2026-12-14 — Scroll per pantalles
 - Portada: cada secció ocupa una pantalla i el scroll s'hi encaixa; vegeu `docs/loops/01-portada-scroll.md`.
 - Mapa: filtres fixos al panell i, en mòbil, mapa fix a dalt amb la llista a sota; vegeu `docs/loops/02-mapa-scroll.md`.

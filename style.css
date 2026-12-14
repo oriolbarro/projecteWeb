@@ -31,22 +31,23 @@ h1,h2,h3{text-align:right}p{text-align:left}
 @media(max-width:560px){.globe-orb{top:auto;right:16px;bottom:16px;width:54px;height:54px}.globe-spin{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.globe-spin{animation:none}}
 
-/* Scroll per pantalles: cada secció de la portada ocupa una pantalla i s'hi encaixa en fer scroll */
+/* Scroll per pantalles: cada secció de la portada ocupa una pantalla (sense imant) */
 :root{--header:82px}
 @media(max-width:800px){:root{--header:74px}}
 @media(max-width:560px){:root{--header:66px}}
-html{scroll-padding-top:var(--header);scroll-snap-type:y proximity}
-@media(min-width:801px) and (min-height:620px){html{scroll-snap-type:y mandatory}}
-main>section{scroll-snap-align:start}
+html{scroll-padding-top:var(--header)}
 .hero,.intro,.principles{min-height:calc(100svh - var(--header));display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,6svh,64px);padding-bottom:clamp(32px,6svh,64px)}
 .hero{padding-bottom:clamp(48px,9svh,96px)}
 .intro-copy{max-width:820px;margin:clamp(36px,7svh,72px) 0 0;text-align:left}.intro-copy>p{margin:24px 0 0}
 .principles-intro{max-width:none;margin:clamp(28px,5svh,56px) 0 clamp(24px,4svh,44px);text-align:left}
 .question-list{width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}.question-list article{padding:clamp(16px,2.6svh,26px) 4px}
 .closing{min-height:calc(100svh - var(--header) - 130px - 24px);margin-bottom:24px;padding-block:clamp(48px,8svh,96px)}
-.site-footer{scroll-snap-align:end}
 @media(max-width:800px){.question-list{column-gap:32px}.closing{min-height:calc(100svh - var(--header) - 130px - 20px);margin-bottom:20px}}
 @media(max-width:560px){.question-list{grid-template-columns:1fr}.intro-copy{margin-top:40px}.principles-intro{margin:32px 0 24px}.question-list article{padding:16px 2px}.closing{min-height:calc(100svh - var(--header) - 105px - 16px);margin-bottom:16px;padding-block:56px}}
-@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 @media(min-width:561px){.hero h1{font-size:min(clamp(48px,8vw,100px),11svh)}.intro h2,.principles h2,.closing h2{font-size:min(clamp(44px,6.5vw,78px),9.5svh)}}
 @media(max-width:560px){.site-footer{padding-right:64px}}
+
+/* Dia i nit: a cada secció la nit entra o surt com una línia que escombra la pàgina, sincronitzada amb el globus */
+.day-night{position:fixed;inset:0;z-index:145;pointer-events:none;-webkit-backdrop-filter:invert(1) hue-rotate(180deg);backdrop-filter:invert(1) hue-rotate(180deg);clip-path:inset(0 100% 0 0)}
+.globe-orb{z-index:160;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .5s ease,border-color .5s ease}
+.globe-orb.is-night{background:#0b1a13;border-color:#2c4a3a;box-shadow:0 8px 24px #00000055}
