@@ -66,7 +66,7 @@ function drawGlobe() {
   ctx.clip();
 
   const ocean = ctx.createRadialGradient(center * .72, center * .68, 2, center, center, radius * 1.3);
-  ocean.addColorStop(0, '#79A98A'); ocean.addColorStop(.5, '#2E7D5B'); ocean.addColorStop(1, '#123E2D');
+  ocean.addColorStop(0, '#6E6069'); ocean.addColorStop(.45, '#2E2429'); ocean.addColorStop(1, '#0F0B0D');
   ctx.fillStyle = ocean;
   ctx.fillRect(0, 0, size, size);
 
@@ -87,10 +87,10 @@ function drawGlobe() {
         else ctx.lineTo(point.x, point.y);
       } else drawing = false;
     });
-    if (drawing) { ctx.closePath(); ctx.fillStyle = '#DDEBDD'; ctx.fill(); }
+    if (drawing) { ctx.closePath(); ctx.fillStyle = '#F4EEE6'; ctx.shadowColor = 'rgba(255,248,236,.85)'; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0; }
   });
 
-  ctx.strokeStyle = 'rgba(247,251,246,.45)';
+  ctx.strokeStyle = 'rgba(255,248,236,.22)';
   ctx.lineWidth = 1.2;
   for (const latitude of [-55, 0, 55]) {
     ctx.beginPath();
@@ -110,8 +110,8 @@ function drawGlobe() {
     const feather = radius * 0.45;
     const night = ctx.createRadialGradient(center, center, Math.max(0, reach - feather), center, center, reach + 0.01);
     const inside = nightShowsInside ? 1 : 0;
-    night.addColorStop(0, `rgba(14,52,36,${0.72 * inside})`);
-    night.addColorStop(1, `rgba(14,52,36,${0.72 * (1 - inside)})`);
+    night.addColorStop(0, `rgba(8,6,7,${0.72 * inside})`);
+    night.addColorStop(1, `rgba(8,6,7,${0.72 * (1 - inside)})`);
     ctx.save();
     ctx.fillStyle = night;
     ctx.fillRect(0, 0, size, size);
@@ -127,13 +127,13 @@ function drawGlobe() {
   }
 
   const shine = ctx.createRadialGradient(center * .65, center * .58, radius * .12, center, center, radius * 1.12);
-  shine.addColorStop(0, 'rgba(255,253,248,.28)'); shine.addColorStop(.55, 'rgba(255,253,248,.03)'); shine.addColorStop(1, 'rgba(10,38,26,.4)');
+  shine.addColorStop(0, 'rgba(255,252,245,.32)'); shine.addColorStop(.55, 'rgba(255,252,245,.03)'); shine.addColorStop(1, 'rgba(8,6,7,.45)');
   ctx.fillStyle = shine;
   ctx.fillRect(0, 0, size, size);
   ctx.restore();
   ctx.beginPath();
   ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,253,248,.92)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,252,245,.6)'; ctx.lineWidth = 1.5; ctx.stroke();
 }
 drawGlobe();
 

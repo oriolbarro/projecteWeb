@@ -26,3 +26,33 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
   .map-caption a{margin-left:16px}
 }
 @media(max-width:560px){.route-filters{margin-inline:-20px;padding-inline:20px}}
+
+/* Estètica TERRA: crema, tinta, serif fina i grotesca en majúscules */
+.map-page{background:var(--paper);color:var(--ink)}
+.map-header{height:68px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.map-back{gap:10px;color:var(--ink);font-family:var(--sans);font-size:12px;font-weight:400;text-transform:uppercase}.map-back span{font-size:15px}
+.map-brand{color:var(--ink);font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.02em}
+.map-layout{height:calc(100vh - 68px)}
+.route-panel{background:var(--paper)}
+.map-eyebrow{color:var(--soft);font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:.06em}.map-eyebrow span,.map-live-dot{background:var(--ink)}
+.route-panel h1{color:var(--ink);font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.4vw,64px);line-height:1;letter-spacing:-.025em}
+.map-intro{color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.25}
+.filter-chip{padding:9px 15px;border:1px solid var(--ink);border-radius:12px;color:var(--ink);font-family:var(--sans);font-size:11px;text-transform:uppercase}
+.filter-chip:hover,.filter-chip.active{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.route-card{border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink)}.route-card:hover{border-color:var(--ink);transform:none}.route-card.selected{border-color:var(--ink);box-shadow:none;outline:1px solid var(--ink)}
+.route-title{flex:1;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:400;text-align:left;text-transform:uppercase}
+.route-mode{padding:4px 9px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font-family:var(--sans);font-size:9px;font-weight:400}
+.route-card-meta{color:var(--soft);font-family:var(--serif);font-size:15px;line-height:1.3}
+.route-line{font-family:var(--sans);font-size:10px;text-transform:uppercase}.route-line strong{font-weight:400}
+.route-time,.route-time.is-live{color:var(--ink);font-family:var(--sans);font-size:12px;font-weight:400}
+.route-sustainability{border-top-color:var(--rule);color:var(--soft);font-family:var(--sans);font-size:10px}.route-sustainability strong{font-weight:400;text-transform:uppercase}
+.sustainability-score,.score-3,.score-1,.score-2{border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-weight:400}
+.sustainability-meter i{background:var(--rule)}.sustainability-meter i.filled,.score-3~span .sustainability-meter i.filled,.score-1~span .sustainability-meter i.filled{background:var(--ink)}
+.sustainability-key{border:1px solid var(--rule);border-radius:14px;background:var(--sage);color:var(--soft);font-family:var(--serif);font-size:14px}.sustainability-key strong{color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:400;text-transform:uppercase}.sustainability-key b{color:var(--ink);font-weight:400}.sustainability-key a,.route-source a,.map-caption a{color:var(--ink)}
+.map-note{color:var(--soft);font-family:var(--serif);font-size:13px}
+.map-caption{border:1px solid var(--ink);border-radius:12px;background:rgba(255,252,245,.96);box-shadow:none;color:var(--ink);font-family:var(--sans);font-size:11px;text-transform:uppercase}
+.map-open{border-radius:12px;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:11px;font-weight:400;text-transform:uppercase}
+.route-source{font-family:var(--sans);color:var(--soft)}
+.route-filters{background:var(--paper)}
+@media(max-width:850px){.map-header{height:62px}.route-panel h1{font-size:46px}}
+@media(max-width:560px){.map-brand{display:none}}

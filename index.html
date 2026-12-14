@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFFDF8">
+  <meta name="theme-color" content="#FFFCF5">
   <meta name="description" content="Una investigació breu sobre els hàbits de mobilitat diaris a Barcelona.">
   <title>Mobilitat quotidiana — Barcelona</title>
-  <link rel="stylesheet" href="style.css?v=daynight2-20261214">
-  <script src="script.js?v=daynight2-20261214" defer></script>
+  <link rel="stylesheet" href="style.css?v=terra-20261214">
+  <script src="script.js?v=terra-20261214" defer></script>
 </head>
 <body>
   <div class="day-night day-night-invert" aria-hidden="true"></div>
@@ -18,50 +18,58 @@
   </a>
   <a class="skip-link" href="#contingut">Salta al contingut</a>
   <header class="site-header">
+    <a class="wordmark" href="#inici">Camins de cada dia</a>
     <nav class="main-nav" aria-label="Navegació principal">
       <a href="#recerca">La recerca</a>
       <a href="#preguntes">Les preguntes</a>
       <a href="#conclusio">Conclusió</a>
+      <a href="mapa.html">El mapa</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Obre el menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
 
   <main id="contingut">
     <section class="hero section-shell" id="inici" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="live-dot"></span> UNA RECERCA PERSONAL · BARCELONA</p>
-      <h1 id="hero-title">Com són de sostenibles els meus <em>desplaçaments diaris?</em></h1>
-      <p class="hero-intro">Observar la rutina. Entendre l'impacte. Moure's amb més consciència.</p>
-      <a class="text-link" href="#recerca"><span>Descobreix la recerca</span><span aria-hidden="true">↓</span></a>
+      <p class="label">Una recerca personal · Barcelona</p>
+      <h1 id="hero-title">Com són de sostenibles els meus desplaçaments diaris?</h1>
+      <p class="lead">Observar la rutina. Entendre l'impacte. Moure's amb més consciència.</p>
+      <a class="scroll-cue" href="#recerca" aria-label="Descobreix la recerca">↓</a>
     </section>
 
     <section class="intro section-shell" id="recerca" aria-labelledby="intro-title">
-      <div class="section-label"><span>01</span><span>EL PUNT DE PARTIDA</span></div>
-      <div class="intro-copy">
-        <h2 id="intro-title">Cada trajecte és una decisió.</h2>
-        <p>Una pregunta senzilla sobre els hàbits de mobilitat i l'impacte que deixen a la ciutat.</p>
-      </div>
+      <p class="label">01 · El punt de partida</p>
+      <h2 id="intro-title">Cada trajecte és una decisió.</h2>
+      <p class="lead">Una pregunta senzilla sobre els hàbits de mobilitat i l'impacte que deixen a la ciutat.</p>
     </section>
 
     <section class="principles section-shell" id="preguntes" aria-labelledby="principles-title">
-      <div class="section-label"><span>02</span><span>QUATRE PREGUNTES</span></div>
-      <div class="principles-intro"><h2 id="principles-title">Mirar abans de canviar.</h2></div>
+      <p class="label">02 · Quatre preguntes</p>
+      <h2 id="principles-title">Mirar abans de canviar.</h2>
       <div class="question-list">
-        <article><span class="question-number">01</span><div><h3>Visió</h3><p>Entendre el meu impacte.</p></div></article>
-        <article><span class="question-number">02</span><div><h3>Repte</h3><p>Canviar hàbits automàtics.</p></div></article>
-        <article><span class="question-number">03</span><div><h3>Possibilitat</h3><p>Comparar altres camins.</p></div></article>
-        <article><span class="question-number">04</span><div><h3>Persones</h3><p>Qui es mou cada dia.</p></div></article>
+        <article><span class="question-number">01</span><h3>Visió</h3><p>Entendre el meu impacte.</p></article>
+        <article><span class="question-number">02</span><h3>Repte</h3><p>Canviar hàbits automàtics.</p></article>
+        <article><span class="question-number">03</span><h3>Possibilitat</h3><p>Comparar altres camins.</p></article>
+        <article><span class="question-number">04</span><h3>Persones</h3><p>Qui es mou cada dia.</p></article>
       </div>
     </section>
 
     <section class="closing section-shell" id="conclusio" aria-labelledby="closing-title">
-      <p class="eyebrow">UNA PASSEJADA COMENÇA AMB UNA PREGUNTA</p>
-      <h2 id="closing-title">Un petit canvi<br><em>també compta.</em></h2>
-      <a class="text-link" href="#inici"><span>Torna a l'inici</span><span aria-hidden="true">↑</span></a>
+      <p class="label">Una passejada comença amb una pregunta</p>
+      <h2 id="closing-title" class="display">Un petit canvi també compta.</h2>
+      <a class="pill" href="mapa.html">Explora els recorreguts</a>
     </section>
   </main>
 
-  <footer class="site-footer"><span>RECERCA SOBRE MOBILITAT QUOTIDIANA</span><a href="#inici">TORNA A L'INICI ↑</a></footer>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a></nav>
+  <footer class="site-footer">
+    <p class="footer-title">Recerca sobre mobilitat quotidiana</p>
+    <dl class="credits">
+      <div><dt>Recerca i disseny</dt><dd>Oriol</dd></div>
+      <div><dt>Centre</dt><dd>Elisava, Barcelona</dd></div>
+      <div><dt>Cartografia</dt><dd>OpenStreetMap · OpenFreeMap</dd></div>
+      <div><dt>Rutes</dt><dd>OSRM · FOSSGIS</dd></div>
+    </dl>
+    <a class="footer-top" href="#inici">Torna a l'inici ↑</a>
+  </footer>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a><a href="mapa.html">El mapa</a></nav>
 </body>
 </html>
-

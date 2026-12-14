@@ -10,7 +10,7 @@ Camins de cada dia és una web personal per observar com ens movem per Barcelona
 - Curiositat: convida a comparar trajectes i a fer-se preguntes.
 
 ## Veu i aparença
-Escriu en català natural, amb frases clares i un to proper i serè. La identitat visual és editorial, lleugera i orgànica: fons crema (#FFFDF8), verd principal (#2E7D5B), tipografia de títol contundent i espai generós.
+Escriu en català natural, amb frases clares i un to proper i serè. La identitat visual és editorial i serena, inspirada en TERRA (myterra.ai): fons crema (#FFFCF5), tinta càlida (#1C1917), serif fina per als titulars i el text, grotesca en majúscules per als títols i etiquetes, composició centrada i molt d'aire.
 
 ## Límits
 - No inventis fonts, autoria, resultats de recerca ni experiències personals.
