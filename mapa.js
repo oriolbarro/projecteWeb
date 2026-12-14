@@ -265,7 +265,26 @@ function calculateStreetRoute(route,sequence) {
 document.querySelectorAll('.filter-chip').forEach((button) => button.addEventListener('click', () => {
   document.querySelectorAll('.filter-chip').forEach((chip) => chip.classList.toggle('active',chip===button));
   renderCards(button.dataset.filter);
+  alignListUnderFilters();
 }));
+
+const routePanel = document.querySelector('.route-panel');
+const routeFilters = document.querySelector('.route-filters');
+function panelScrolls() {
+  return getComputedStyle(routePanel).overflowY !== 'visible' && routePanel.scrollHeight > routePanel.clientHeight;
+}
+function alignListUnderFilters() {
+  const overlap = routeFilters.getBoundingClientRect().bottom + 8 - routeList.getBoundingClientRect().top;
+  if (overlap <= 0) return;
+  (panelScrolls() ? routePanel : window).scrollBy({top:-overlap,behavior:'smooth'});
+}
+function markPanelScrolled() {
+  const scrolled = panelScrolls() ? routePanel.scrollTop > 0 : routeFilters.getBoundingClientRect().top <= parseFloat(getComputedStyle(routeFilters).top) + 1;
+  routePanel.classList.toggle('is-scrolled', scrolled);
+}
+routePanel.addEventListener('scroll', markPanelScrolled, {passive:true});
+window.addEventListener('scroll', markPanelScrolled, {passive:true});
+window.addEventListener('resize', () => { markPanelScrolled(); map?.resize(); });
 
 renderCards();
 if (!mapLibreAvailable) showRoute(activeRoute);

@@ -19,3 +19,8 @@ Mostrar recorreguts quotidians des de Vallcarca i permetre comparar-ne el mitjà
 
 ## Resultat / pendent
 La implementació dibuixa els recorreguts sobre el mapa quan els serveis cartogràfics externs carreguen. Cal registrar el resultat de la comprovació visual i confirmar cada trajecte real abans de presentar-lo com a òptim o actualitzat.
+
+## Ajust 2026-12-14 — Scroll ordenat al panell i en mòbil
+- **Decideix Oriol:** demana que cada scroll quedi ben posat a cada pàgina.
+- **Canvi:** els filtres queden fixos a dalt del panell mentre es fa scroll per les rutes, i en canviar de filtre la llista es recol·loca just sota els filtres. En mòbil, el mapa queda fix a dalt (42% de la pantalla) i la llista fa scroll a sota, de manera que en tocar una ruta es veu al mapa sense haver de baixar. El títol del panell s'alinea a l'esquerra i la llegenda del mapa ja no tapa el botó "Obrir mapa" en mòbil.
+- **Revisió:** captures automàtiques a 1440×900 i 390×844 (inici, scroll i filtre «A peu»). La comprovació visual al navegador d'Oriol queda pendent.

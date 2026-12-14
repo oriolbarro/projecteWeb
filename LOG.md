@@ -1,5 +1,10 @@
 # LOG del procés
 
+## 2026-12-14 — Scroll per pantalles
+- Portada: cada secció ocupa una pantalla i el scroll s'hi encaixa; vegeu `docs/loops/01-portada-scroll.md`.
+- Mapa: filtres fixos al panell i, en mòbil, mapa fix a dalt amb la llista a sota; vegeu `docs/loops/02-mapa-scroll.md`.
+- Revisió registrada: captures automàtiques en escriptori, portàtil i mòbil. La validació visual final queda pendent d'Oriol.
+
 ## 2026-11-24 — Documentació del procés d'entrega
 - S'han afegit els documents de propòsit, context i instruccions perquè el projecte es pugui continuar amb criteris consistents.
 - S'han preparat dues fitxes de loop: una per al scroll de portada i una per al scroll del mapa.
