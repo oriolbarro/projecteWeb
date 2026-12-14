@@ -1,5 +1,9 @@
 # LOG del procés
 
+## 2026-12-14 — Nit des del centre i imant
+- Torna l'imant del scroll. La nit ara és el dia amb els colors intercanviats (fons verd, text crema) i surt del centre de la pantalla, més gradual; vegeu `docs/loops/01-portada-scroll.md`.
+- Revisió registrada: captures automàtiques en escriptori i mòbil. La validació visual final queda pendent d'Oriol.
+
 ## 2026-12-14 — Dia i nit a la portada
 - Tret l'imant del scroll. Cada secció alterna dia i nit amb una franja que escombra la pàgina i el globus alhora; vegeu `docs/loops/01-portada-scroll.md`.
 - Revisió registrada: captures automàtiques en escriptori i mòbil. La validació visual final queda pendent d'Oriol.

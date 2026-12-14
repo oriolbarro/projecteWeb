@@ -28,3 +28,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** demana treure l'imant entre scrolls i que, d'un scroll a l'altre, els colors s'inverteixin sincronitzats amb el globus, com si es fes de dia i de nit.
 - **Canvi:** s'ha tret el `scroll-snap`; les seccions mantenen l'alçada d'una pantalla però el scroll és lliure. Les seccions alternen dia (inici, preguntes) i nit (recerca, conclusió). En passar de secció, una franja de nit (capa amb `backdrop-filter: invert + hue-rotate`) escombra la pàgina d'esquerra a dreta, i la mateixa franja enfosqueix el globus i hi encén llums de ciutats. El globus queda per sobre de la capa i no s'inverteix. Amb moviment reduït, el canvi és instantani.
 - **Revisió:** captures automàtiques a 1440×900 i 390×844 a meitat i al final de cada transició, sense errors de JavaScript. La comprovació visual al navegador d'Oriol queda pendent.
+
+## Ajust 2026-12-14 — Nit des del centre, colors intercanviats i imant
+- **Decideix Oriol:** vol una transició més gradual que surti del mig de la pantalla, que la nit sigui el contrari del dia i tornar a posar l'imant del scroll.
+- **Canvi:** el `scroll-snap` torna a estar actiu (obligatori en escriptori, suau en mòbil). La nit intercanvia els colors del dia: fons verd #2E7D5B i textos crema #FFFDF8 (dues capes: una inverteix i l'altra suma el verd, de manera que crema ↔ verd exactament). El canvi surt del centre de la pantalla com un cercle difuminat que creix durant 2,2 s; el globus s'enfosqueix també des del seu centre i hi apareixen llums de ciutats.
+- **Revisió:** captures automàtiques a 1440×900 i 390×844 a meitat i al final de cada transició, sense errors de JavaScript. La comprovació visual al navegador d'Oriol queda pendent.
