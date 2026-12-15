@@ -54,3 +54,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol que la roda del ratolí faci girar el món de l'entrada i poder tornar a la primera pàgina des de la web.
 - **Canvi:** a l'entrada, la roda del ratolí (i arrossegar amb el dit o el ratolí) fa girar el globus amb inèrcia; un toc o clic curt hi entra. Per tornar a l'entrada: el nom «Camins de cada dia» de la capçalera, l'enllaç «Torna a l'entrada» del peu, l'opció «Entrada» del menú mòbil i, al mapa, el text de la dreta de la capçalera (index.html#entrada). En tornar, el món s'allunya des de pantalla completa fins a ser una bola (zoom invers).
 - **Revisió:** proves automàtiques a 1440×900 i 390×844: gir amb roda i amb arrossegament, entrada, tornada des de la capçalera i des del menú mòbil, tornada des del mapa i recàrrega normal sense entrada; sense errors de JavaScript. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-15 — Boleta del món igual que la gran
+- **Decideix Oriol:** la boleta petita del món ha de ser com la de la pàgina d'entrada però en petit.
+- **Canvi:** la boleta de la cantonada ara és la mateixa esfera fosca de punts (mateixos punts de Natural Earth, un de cada dos perquè es llegeixi en petit, mateixa inclinació i brillantor). Gira a poc a poc com la gran (una volta cada minut aprox.) i el scroll l'empeny una mica. Es manté la nit sincronitzada amb les llums de ciutats.
+- **Revisió:** captures de la boleta de dia, durant la transició i de nit, sense errors. Comprovació visual d'Oriol pendent.

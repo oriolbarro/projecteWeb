@@ -53,89 +53,96 @@ const continents = [
 
 const cityLights = [[2.17,41.39],[-3.7,40.4],[2.35,48.86],[-0.13,51.5],[13.4,52.5],[12.5,41.9],[-74,40.7],[-87.6,41.9],[-118.2,34],[-99.1,19.4],[-46.6,-23.5],[-58.4,-34.6],[31.2,30],[3.4,6.5],[28,-26.2],[37.6,55.8],[55.3,25.2],[77.2,28.6],[72.8,19],[116.4,39.9],[121.5,31.2],[139.7,35.7],[126.9,37.5],[103.8,1.35],[151.2,-33.9],[144.9,-37.8],[-79.4,43.7],[-122.4,37.8],[-43.2,-22.9],[18.4,-33.9]];
 
+// Boleta del món: la mateixa esfera de punts que la pàgina d'entrada, en petit.
+const smallDots = (() => {
+  const raw = window.GLOBE_DOTS || [];
+  const out = [];
+  for (let i = 0; i < raw.length; i += 4) { // un de cada dos punts: en petit es llegeix millor
+    const lon = raw[i] / 10 * Math.PI / 180, lat = raw[i + 1] / 10 * Math.PI / 180;
+    out.push(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
+  }
+  return new Float32Array(out);
+})();
+const smallCities = new Float32Array(cityLights.flatMap(([lon, lat]) => {
+  const a = lon * Math.PI / 180, b = lat * Math.PI / 180;
+  return [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)];
+}));
+const GLOBE_TILT = 0.38, COS_T = Math.cos(GLOBE_TILT), SIN_T = Math.sin(GLOBE_TILT);
+let globeIdle = -0.95;
+
 function drawGlobe() {
   if (!globe) return;
   const ctx = globe.getContext('2d');
   const size = globe.width;
   const center = size / 2;
-  const radius = size * 0.44;
-  ctx.clearRect(0, 0, size, size);
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.clip();
-
-  const ocean = ctx.createRadialGradient(center * .72, center * .68, 2, center, center, radius * 1.3);
-  ocean.addColorStop(0, '#6E6069'); ocean.addColorStop(.45, '#2E2429'); ocean.addColorStop(1, '#0F0B0D');
-  ctx.fillStyle = ocean;
-  ctx.fillRect(0, 0, size, size);
-
-  const project = ([longitude, latitude]) => {
-    const lat = latitude * Math.PI / 180;
-    const lon = longitude * Math.PI / 180 + globeRotation;
-    const depth = Math.cos(lat) * Math.cos(lon);
-    return { x: center + radius * Math.cos(lat) * Math.sin(lon), y: center - radius * Math.sin(lat), depth };
+  const radius = size * 0.47;
+  const rotation = globeIdle + globeRotation;
+  const cosR = Math.cos(rotation), sinR = Math.sin(rotation);
+  const project = (data, i) => {
+    const px = data[i], py = data[i + 1], pz = data[i + 2];
+    const x = px * cosR + pz * sinR;
+    const z1 = -px * sinR + pz * cosR;
+    return { x: center + x * radius, y: center - (py * COS_T - z1 * SIN_T) * radius, depth: py * SIN_T + z1 * COS_T };
   };
+  ctx.clearRect(0, 0, size, size);
 
-  continents.forEach((land) => {
-    const points = land.map(project);
-    ctx.beginPath();
-    let drawing = false;
-    points.forEach((point) => {
-      if (point.depth > 0) {
-        if (!drawing) { ctx.moveTo(point.x, point.y); drawing = true; }
-        else ctx.lineTo(point.x, point.y);
-      } else drawing = false;
-    });
-    if (drawing) { ctx.closePath(); ctx.fillStyle = '#F4EEE6'; ctx.shadowColor = 'rgba(255,248,236,.85)'; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0; }
-  });
+  const sphere = ctx.createRadialGradient(center - radius * .32, center - radius * .38, radius * .05, center, center, radius * 1.05);
+  sphere.addColorStop(0, '#5E5159'); sphere.addColorStop(.5, '#2A2126'); sphere.addColorStop(1, '#0F0B0D');
+  ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI * 2); ctx.fillStyle = sphere; ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255,248,236,.22)';
-  ctx.lineWidth = 1.2;
-  for (const latitude of [-55, 0, 55]) {
-    ctx.beginPath();
-    for (let longitude = -90; longitude <= 90; longitude += 3) {
-      const point = project([longitude, latitude]);
-      if (longitude === -90) ctx.moveTo(point.x, point.y); else ctx.lineTo(point.x, point.y);
-    }
-    ctx.stroke();
+  ctx.fillStyle = '#F4EEE6';
+  const dot = radius * 0.022;
+  for (let i = 0; i < smallDots.length; i += 3) {
+    const p = project(smallDots, i);
+    if (p.depth <= 0) continue;
+    ctx.globalAlpha = 0.3 + 0.7 * p.depth;
+    ctx.beginPath(); ctx.arc(p.x, p.y, dot * (0.6 + 0.4 * p.depth), 0, Math.PI * 2); ctx.fill();
   }
-  ctx.beginPath();
-  ctx.ellipse(center, center, radius * .48, radius, 0, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.globalAlpha = 1;
 
   if (nightAmount > 0.001) {
     // La nit creix des del centre del globus, igual que a la pàgina.
+    ctx.save();
+    ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI * 2); ctx.clip();
     const reach = radius * 1.25 * nightRadius;
     const feather = radius * 0.9;
     const night = ctx.createRadialGradient(center, center, Math.max(0, reach - feather), center, center, reach + 0.01);
     const inside = nightShowsInside ? 1 : 0;
-    night.addColorStop(0, `rgba(8,6,7,${0.72 * inside})`);
-    night.addColorStop(1, `rgba(8,6,7,${0.72 * (1 - inside)})`);
-    ctx.save();
+    night.addColorStop(0, `rgba(8,6,7,${0.7 * inside})`);
+    night.addColorStop(1, `rgba(8,6,7,${0.7 * (1 - inside)})`);
     ctx.fillStyle = night;
     ctx.fillRect(0, 0, size, size);
     ctx.globalAlpha = nightAmount;
     ctx.fillStyle = 'rgba(255,236,170,.95)';
-    for (const [lon, lat] of cityLights) {
-      const point = project([lon, lat]);
-      const fromCenter = Math.hypot(point.x - center, point.y - center);
+    for (let i = 0; i < smallCities.length; i += 3) {
+      const p = project(smallCities, i);
+      const fromCenter = Math.hypot(p.x - center, p.y - center);
       const lit = nightShowsInside ? fromCenter < reach - feather * .5 : fromCenter > reach;
-      if (point.depth > 0 && lit) { ctx.beginPath(); ctx.arc(point.x, point.y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+      if (p.depth > 0 && lit) { ctx.beginPath(); ctx.arc(p.x, p.y, radius * 0.03, 0, Math.PI * 2); ctx.fill(); }
     }
     ctx.restore();
   }
 
-  const shine = ctx.createRadialGradient(center * .65, center * .58, radius * .12, center, center, radius * 1.12);
-  shine.addColorStop(0, 'rgba(255,252,245,.32)'); shine.addColorStop(.55, 'rgba(255,252,245,.03)'); shine.addColorStop(1, 'rgba(8,6,7,.45)');
-  ctx.fillStyle = shine;
-  ctx.fillRect(0, 0, size, size);
-  ctx.restore();
-  ctx.beginPath();
-  ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,252,245,.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+  const shine = ctx.createRadialGradient(center - radius * .35, center - radius * .42, radius * .1, center, center, radius * 1.02);
+  shine.addColorStop(0, 'rgba(255,252,245,.18)'); shine.addColorStop(.6, 'rgba(255,252,245,0)'); shine.addColorStop(1, 'rgba(8,6,7,.35)');
+  ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI * 2); ctx.fillStyle = shine; ctx.fill();
 }
-drawGlobe();
+
+// Gira a poc a poc, com el gran (una volta cada ~1 minut); el scroll l'empeny una mica més.
+if (globe) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  globe.width = globe.height = Math.round(52 * dpr * 1.25);
+  let lastSpin = performance.now();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const idleSpin = (now) => {
+    const dt = Math.min(64, now - lastSpin); lastSpin = now;
+    if (!document.hidden && !reduce) globeIdle += 0.00011 * dt;
+    drawGlobe();
+    requestAnimationFrame(idleSpin);
+  };
+  drawGlobe();
+  if (!reduce) requestAnimationFrame(idleSpin);
+}
 
 function spinGlobeWithScroll() {
   if (!globe || globeFrame) return;
@@ -143,7 +150,7 @@ function spinGlobeWithScroll() {
     const currentScrollY = window.scrollY;
     const scrollDelta = currentScrollY - previousScrollY;
     if (Math.abs(scrollDelta) > 0.25) {
-      globeRotation += scrollDelta * 0.006;
+      globeRotation += scrollDelta * 0.0025;
       drawGlobe();
     }
     previousScrollY = currentScrollY;

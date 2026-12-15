@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Boleta del món de punts
+- La boleta de la cantonada és ara la mateixa esfera de punts que l'entrada, en petit, i gira a poc a poc. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Apartat «El teu mapa»
 - Nova pàgina on qui visita la web dibuixa els seus recorreguts (origen, destinació, mitjà i freqüència) amb el mateix estil i escala de sostenibilitat que el meu mapa. No es guarda res. Vegeu `docs/loops/02-mapa-scroll.md`.
 
