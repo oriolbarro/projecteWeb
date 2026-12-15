@@ -54,6 +54,7 @@ let lastRoutingRequestAt = 0;
 const routeGeometryCache = new Map();
 let fallbackView = {x:0,y:0,w:900,h:700};
 let firstFitDuration = 0;
+let mapReady = false;
 
 // Paleta del mapa base: la mateixa que la web (crema i tinta). De nit s'intercanvia.
 const MAP_THEMES = {
@@ -122,6 +123,7 @@ if (mapLibreAvailable) {
   map = new maplibregl.Map({container:mapElement,style:'https://tiles.openfreemap.org/styles/positron',center:[2.17,41.398],zoom:arriving?4.2:11,attributionControl:{compact:true}});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   map.on('load', () => {
+    mapReady = true;
     applyMapTheme();
     addPlaceLabels();
     createRouteOverlay();
@@ -261,7 +263,7 @@ function showRoute(route) {
   const requestSequence = ++routeLookupSequence;
   if (routeLookupTimer) clearTimeout(routeLookupTimer);
   if (mapLibreAvailable) {
-    if (map && map.isStyleLoaded()) {
+    if (map && (mapReady || map.isStyleLoaded())) {
       const bounds = new maplibregl.LngLatBounds();
       const fitPoints = route.mode === 'car' || route.mode === 'walk' ? [route.points[0],...(route.via || []),route.points.at(-1)] : route.points;
       fitPoints.forEach(([lat,lon])=>bounds.extend([lon,lat]));
