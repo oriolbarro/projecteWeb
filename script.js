@@ -107,7 +107,7 @@ function drawGlobe() {
   if (nightAmount > 0.001) {
     // La nit creix des del centre del globus, igual que a la pàgina.
     const reach = radius * 1.25 * nightRadius;
-    const feather = radius * 0.45;
+    const feather = radius * 0.9;
     const night = ctx.createRadialGradient(center, center, Math.max(0, reach - feather), center, center, reach + 0.01);
     const inside = nightShowsInside ? 1 : 0;
     night.addColorStop(0, `rgba(8,6,7,${0.72 * inside})`);
@@ -181,7 +181,7 @@ const nightLayers = [...document.querySelectorAll('.day-night')];
 const globeOrb = document.querySelector('.globe-orb');
 const daySections = [...document.querySelectorAll('main > section')];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const NIGHT_DURATION = 2200;
+const NIGHT_DURATION = 3200;
 let isNight = false;
 let nightAnimation = 0;
 
@@ -195,7 +195,7 @@ function currentSectionIndex() {
 function setNightMask(progress, toNight) {
   // progress 0→1: radi del cercle que surt del centre. toNight: el cercle és nit (si no, és dia que surt sobre la nit).
   const maxRadius = Math.hypot(window.innerWidth, window.innerHeight) / 2;
-  const feather = Math.max(160, maxRadius * 0.45);
+  const feather = Math.max(320, maxRadius * 1.1);
   const r = progress * (maxRadius + feather);
   const a = Math.max(0, r - feather), b = Math.max(r, 0.01);
   const inner = toNight ? '#000' : 'transparent', outer = toNight ? 'transparent' : '#000';
@@ -218,7 +218,7 @@ function goToNight(toNight) {
   const startTime = performance.now();
   const step = (now) => {
     const t = Math.min(1, (now - startTime) / NIGHT_DURATION);
-    const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const eased = (1 - Math.cos(Math.PI * t)) / 2;
     setNightMask(eased, toNight);
     nightAnimation = t < 1 ? requestAnimationFrame(step) : 0;
   };

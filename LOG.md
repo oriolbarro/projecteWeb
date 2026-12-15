@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Transició més subtil
+- El canvi dia/nit entre seccions és més lent i amb la vora molt més difuminada; vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-14 — Estètica TERRA
 - Portada i mapa redissenyats amb l'estètica de myterra.ai: crema i tinta, serif fina (Newsreader) i grotesca en majúscules (Inter Tight), composició centrada. Les fonts originals (TimesNow, Neue Montreal) són de pagament i no s'han copiat. Vegeu `docs/loops/`.
 - Actualitzats `SOUL.md` i `INSTRUCTIONS.md` amb la nova identitat visual.

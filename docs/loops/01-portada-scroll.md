@@ -39,3 +39,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Referència observada:** fons crema #FFFCF5, tinta #1C1917, serif fina (TimesNow SemiLight) per a titulars i text, grotesca en majúscules (Neue Montreal) per a títols i etiquetes, composició centrada, botó amb contorn arrodonit i crèdits al peu.
 - **Canvi:** com que les dues fonts originals són de pagament, s'usen les alternatives lliures més properes: Newsreader (serif) i Inter Tight (grotesca), carregades de Google Fonts; els noms originals queden primers a la pila per si s'afegeixen amb llicència. Portada reescrita amb composició centrada, etiquetes petites en serif majúscula, títols de secció en grotesca majúscula, preguntes en quatre columnes, botó «Explora els recorreguts» i peu amb crèdits. El globus passa a ser una esfera fosca amb continents crema. La nit intercanvia crema ↔ tinta. El mapa adopta la mateixa paleta i tipografia.
 - **Revisió:** captures automàtiques a 1440×900 i 390×844. A l'entorn de proves les fonts web no carreguen; es comprova la càrrega real a la web publicada. La comprovació visual d'Oriol queda pendent.
+
+## Ajust 2026-12-15 — Transició més subtil
+- **Decideix Oriol:** vol que la transició de pàgina a pàgina sigui més subtil.
+- **Canvi:** el canvi dia/nit dura 3,2 s (abans 2,2 s), la vora del cercle és molt més difuminada (gairebé tota la pantalla en degradat) i l'animació segueix una corba sinusoïdal, més suau a l'inici i al final. El globus fa el mateix amb una vora més ampla.
+- **Revisió:** captures automàtiques a 1440×900 i 390×844 a meitat i al final de la transició, sense errors. Comprovació visual d'Oriol pendent.
