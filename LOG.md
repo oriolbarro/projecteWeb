@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Girar el món i tornar a l'entrada
+- La roda del ratolí i arrossegar fan girar el globus de l'entrada. Es pot tornar a l'entrada des de la capçalera, el peu, el menú mòbil i el mapa. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Pàgina d'entrada amb el globus
 - Abans de la portada apareix una pantalla crema amb un globus gran de punts que gira a poc a poc. En clicar-lo, el globus s'acosta fins a omplir la pantalla i s'obre la web. Només surt un cop per sessió del navegador, i no surt si s'entra amb un enllaç a una secció. Vegeu `docs/loops/01-portada-scroll.md`.
 

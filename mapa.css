@@ -55,4 +55,5 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 .route-source{font-family:var(--sans);color:var(--soft)}
 .route-filters{background:var(--paper)}
 @media(max-width:850px){.map-header{height:62px}.route-panel h1{font-size:46px}}
-@media(max-width:560px){.map-brand{display:none}}
+.map-brand-short{display:none}.map-brand:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.map-brand-long{display:none}.map-brand-short{display:inline}}

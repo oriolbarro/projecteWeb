@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFCF5">
   <meta name="description" content="Una investigació breu sobre els hàbits de mobilitat diaris a Barcelona.">
   <title>Mobilitat quotidiana — Barcelona</title>
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('camins-entered')||location.hash)document.documentElement.classList.add('gate-skip')}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=gate-20261215">
-  <script src="globe-dots.js?v=gate-20261215" defer></script>
-  <script src="gate.js?v=gate-20261215" defer></script>
-  <script src="script.js?v=gate-20261215" defer></script>
+  <script>document.documentElement.classList.add('js');try{if(location.hash!=='#entrada'&&(sessionStorage.getItem('camins-entered')||location.hash))document.documentElement.classList.add('gate-skip')}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=gate2-20261215">
+  <script src="globe-dots.js?v=gate2-20261215" defer></script>
+  <script src="gate.js?v=gate2-20261215" defer></script>
+  <script src="script.js?v=gate2-20261215" defer></script>
 </head>
 <body>
   <div class="gate" role="region" aria-label="Entrada">
@@ -27,7 +27,7 @@
   </a>
   <a class="skip-link" href="#contingut">Salta al contingut</a>
   <header class="site-header">
-    <a class="wordmark" href="#inici">Camins de cada dia</a>
+    <a class="wordmark" href="#entrada" data-to-gate title="Torna a l'entrada">Camins de cada dia</a>
     <nav class="main-nav" aria-label="Navegació principal">
       <a href="#recerca">La recerca</a>
       <a href="#preguntes">Les preguntes</a>
@@ -77,8 +77,8 @@
       <div><dt>Cartografia</dt><dd>OpenStreetMap · OpenFreeMap</dd></div>
       <div><dt>Rutes</dt><dd>OSRM · FOSSGIS</dd></div>
     </dl>
-    <a class="footer-top" href="#inici">Torna a l'inici ↑</a>
+    <p class="footer-links"><a class="footer-top" href="#inici">Torna a l'inici ↑</a><a class="footer-top" href="#entrada" data-to-gate>Torna a l'entrada ◯</a></p>
   </footer>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a><a href="mapa.html">El mapa</a></nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a><a href="mapa.html">El mapa</a><a href="#entrada" data-to-gate>Entrada</a></nav>
 </body>
 </html>

@@ -109,3 +109,5 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
 .gate.is-entering .gate-brand,.gate.is-entering .gate-hint{opacity:0;animation:none}
 @keyframes gate-breathe{0%,100%{opacity:.45}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gate-hint{animation:none}}
+.footer-links{display:flex;gap:22px;justify-content:center;margin:0}
+.gate[hidden]{display:none!important}
