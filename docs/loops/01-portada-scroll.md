@@ -44,3 +44,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol que la transició de pàgina a pàgina sigui més subtil.
 - **Canvi:** el canvi dia/nit dura 3,2 s (abans 2,2 s), la vora del cercle és molt més difuminada (gairebé tota la pantalla en degradat) i l'animació segueix una corba sinusoïdal, més suau a l'inici i al final. El globus fa el mateix amb una vora més ampla.
 - **Revisió:** captures automàtiques a 1440×900 i 390×844 a meitat i al final de la transició, sense errors. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-15 — Pàgina d'entrada amb globus gran
+- **Decideix Oriol:** abans d'entrar a la web hi ha d'haver una primera pàgina amb una bola del món gran que gira a poc a poc; en clicar dins la bola s'entra a la web.
+- **Canvi:** capa d'entrada a sobre de la portada (`gate.js`), amb el nom del projecte a dalt, «Clica el món per entrar» a baix i un globus de punts (uns 3.300 punts de terra generats a partir de Natural Earth 1:50m, domini públic) que fa una volta cada minut aproximadament, amb Barcelona entrant pel centre. En clicar-lo, el globus s'apropa fins a omplir la pantalla i es fon amb la portada (1,7 s). Es pot entrar també amb el teclat (Tab + Retorn). Mentre és visible, el scroll de la pàgina queda bloquejat. Només es mostra un cop per sessió i no es mostra si l'adreça porta a una secció (#recerca, etc.). Amb moviment reduït, entra sense zoom.
+- **Revisió:** captures automàtiques a 1440×900 i 390×844 abans, durant i després d'entrar, sense errors de JavaScript; en recarregar dins la mateixa sessió ja no apareix. Comprovació visual d'Oriol pendent.

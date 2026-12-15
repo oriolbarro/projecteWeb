@@ -6,10 +6,19 @@
   <meta name="theme-color" content="#FFFCF5">
   <meta name="description" content="Una investigació breu sobre els hàbits de mobilitat diaris a Barcelona.">
   <title>Mobilitat quotidiana — Barcelona</title>
-  <link rel="stylesheet" href="style.css?v=terra-20261214">
-  <script src="script.js?v=subtil-20261215" defer></script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('camins-entered')||location.hash)document.documentElement.classList.add('gate-skip')}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=gate-20261215">
+  <script src="globe-dots.js?v=gate-20261215" defer></script>
+  <script src="gate.js?v=gate-20261215" defer></script>
+  <script src="script.js?v=gate-20261215" defer></script>
 </head>
 <body>
+  <div class="gate" role="region" aria-label="Entrada">
+    <canvas class="gate-canvas" aria-hidden="true"></canvas>
+    <p class="gate-brand">Camins de cada dia</p>
+    <button class="gate-enter" type="button" aria-label="Entra a la web"></button>
+    <p class="gate-hint">Clica el món per entrar</p>
+  </div>
   <div class="day-night day-night-invert" aria-hidden="true"></div>
   <div class="day-night day-night-tint" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>

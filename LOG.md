@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Pàgina d'entrada amb el globus
+- Abans de la portada apareix una pantalla crema amb un globus gran de punts que gira a poc a poc. En clicar-lo, el globus s'acosta fins a omplir la pantalla i s'obre la web. Només surt un cop per sessió del navegador, i no surt si s'entra amb un enllaç a una secció. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Transició més subtil
 - El canvi dia/nit entre seccions és més lent i amb la vora molt més difuminada; vegeu `docs/loops/01-portada-scroll.md`.
 

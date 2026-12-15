@@ -93,3 +93,19 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
   .site-footer{padding:44px 0 88px}.credits div{flex-direction:column;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.has-scroll-reveal .scroll-reveal{opacity:1;transform:none;transition:none}}
+
+/* Pàgina d'entrada amb el globus gran */
+.gate{display:none}
+.js:not(.gate-skip) .gate,.gate.is-entering{position:fixed;inset:0;z-index:400;display:block;background:var(--paper);transition:opacity .7s ease}
+.js:not(.gate-skip) body{overflow:hidden}
+.js:not(.gate-skip){scroll-snap-type:none}
+.gate.is-leaving{opacity:0;pointer-events:none}
+.gate-canvas{position:absolute;inset:0;display:block}
+.gate-enter{position:absolute;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.gate-enter:focus-visible{outline:1px solid var(--ink);outline-offset:10px}
+.gate-brand,.gate-hint{position:absolute;left:0;right:0;margin:0;text-align:center;transition:opacity .5s ease}
+.gate-brand{top:clamp(24px,5svh,44px);font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.gate-hint{bottom:clamp(28px,6svh,56px);font-family:var(--serif);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);animation:gate-breathe 3.2s ease-in-out infinite}
+.gate.is-entering .gate-brand,.gate.is-entering .gate-hint{opacity:0;animation:none}
+@keyframes gate-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gate-hint{animation:none}}

@@ -4,7 +4,8 @@
 Web estàtica en català sobre mobilitat quotidiana a Barcelona. La portada presenta la recerca personal i enllaça amb un mapa interactiu de recorreguts que parteixen de Vallcarca.
 
 ## Pàgines i fitxers
-- `index.html`: portada editorial amb navegació fixa, seccions de recerca i globus interactiu que obre el mapa.
+- `index.html`: portada editorial amb navegació fixa, seccions de recerca i globus interactiu que obre el mapa. Abans de la portada hi ha una pàgina d'entrada amb un globus gran que gira; en clicar-lo s'entra a la web.
+- `gate.js` i `globe-dots.js`: pàgina d'entrada i punts de terra del globus gran (generats a partir de Natural Earth, domini públic).
 - `style.css` i `script.js`: identitat visual, adaptació a pantalles petites, navegació i interaccions de portada.
 - `mapa.html`, `mapa.css` i `mapa.js`: mapa, filtres, targetes de ruta, línies i extrems dels trajectes, temps orientatius i escala comparativa de sostenibilitat.
 - `docs/loops/`: fitxes que documenten decisions i verificació de cada scroll treballat.
