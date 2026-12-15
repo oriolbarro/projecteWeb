@@ -65,3 +65,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Revisió:** de baix a dalt i a poc a poc funcionava bé. Amb scroll ràpid, si es canviava de secció abans d'acabar la transició, l'anterior es completava de cop (pantalla sencera crema o tinta) i en començava una de nova: es veia un parpelleig.
 - **Canvi:** la transició guarda on és. Si es canvia de sentit a mig camí, el cercle torna a encongir-se cap al centre des d'on era, i si es torna a canviar, continua creixent; la durada és proporcional al que falta.
 - **Revisió posterior:** proves automàtiques pujant a poc a poc, pujant ràpid, i baixant i pujant de seguida; sense salts ni errors. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-15 — El dia i la nit entren en la direcció del scroll
+- **Decideix Oriol:** no vol que el canvi surti del mig, sinó de la mateixa manera que es fa scroll.
+- **Canvi:** el degradat és ara una franja horitzontal amb la vora molt difuminada. En baixar, el nou color entra per sota i puja; en pujar, entra per dalt i baixa. Si es canvia de sentit a mitja transició, la franja torna per on ha vingut, sense salts. La boleta del món s'enfosqueix o s'aclareix en la mateixa direcció.
+- **Revisió:** proves automàtiques baixant, pujant i baixant-pujant de seguida, amb captures a mitja transició; sense errors. Comprovació visual d'Oriol pendent.

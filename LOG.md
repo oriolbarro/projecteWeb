@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Dia i nit en la direcció del scroll
+- El canvi dia/nit ja no surt del centre: entra per sota en baixar i per dalt en pujar, i el globus el segueix. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Transició sense salts amb scroll ràpid
 - El degradat dia/nit ja no salta si es canvia de secció abans que acabi: s'inverteix suaument des d'on era. Vegeu `docs/loops/01-portada-scroll.md`.
 

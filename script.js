@@ -38,6 +38,7 @@ let previousScrollY = window.scrollY;
 let globeRotation = 0;
 let globeFrame = 0;
 let nightAmount = 0;
+let nightFromBottom = true;
 let nightRadius = 0;
 let nightShowsInside = true;
 
@@ -101,12 +102,15 @@ function drawGlobe() {
   ctx.globalAlpha = 1;
 
   if (nightAmount > 0.001) {
-    // La nit creix des del centre del globus, igual que a la pàgina.
+    // La nit entra pel mateix costat que a la pàgina (per sota en baixar, per dalt en pujar).
     ctx.save();
     ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI * 2); ctx.clip();
-    const reach = radius * 1.25 * nightRadius;
-    const feather = radius * 0.9;
-    const night = ctx.createRadialGradient(center, center, Math.max(0, reach - feather), center, center, reach + 0.01);
+    const feather = radius * 1.1;
+    const reach = nightRadius * (radius * 2 + feather);
+    const edge = nightFromBottom ? center + radius : center - radius;
+    const sign = nightFromBottom ? -1 : 1;
+    const y0 = edge + sign * Math.max(0, reach - feather), y1 = edge + sign * Math.max(reach, 0.01);
+    const night = ctx.createLinearGradient(center, y0, center, y1);
     const inside = nightShowsInside ? 1 : 0;
     night.addColorStop(0, `rgba(8,6,7,${0.7 * inside})`);
     night.addColorStop(1, `rgba(8,6,7,${0.7 * (1 - inside)})`);
@@ -116,8 +120,8 @@ function drawGlobe() {
     ctx.fillStyle = 'rgba(255,236,170,.95)';
     for (let i = 0; i < smallCities.length; i += 3) {
       const p = project(smallCities, i);
-      const fromCenter = Math.hypot(p.x - center, p.y - center);
-      const lit = nightShowsInside ? fromCenter < reach - feather * .5 : fromCenter > reach;
+      const along = sign * (p.y - edge); // distància des de la vora per on entra
+      const lit = nightShowsInside ? along < reach - feather * .5 : along > reach;
       if (p.depth > 0 && lit) { ctx.beginPath(); ctx.arc(p.x, p.y, radius * 0.03, 0, Math.PI * 2); ctx.fill(); }
     }
     ctx.restore();
@@ -200,17 +204,20 @@ function currentSectionIndex() {
 }
 
 function setNightMask(progress, toNight) {
-  // progress 0→1: radi del cercle que surt del centre. toNight: el cercle és nit (si no, és dia que surt sobre la nit).
-  const maxRadius = Math.hypot(window.innerWidth, window.innerHeight) / 2;
-  const feather = Math.max(320, maxRadius * 1.1);
-  const r = progress * (maxRadius + feather);
-  const a = Math.max(0, r - feather), b = Math.max(r, 0.01);
+  // progress 0→1: fins on ha arribat el nou color, entrant per la vora d'on ve el scroll
+  // (en baixar, per sota; en pujar, per dalt). toNight: la franja que entra és nit (si no, és dia).
+  const height = window.innerHeight;
+  const feather = Math.max(260, height * 0.7);
+  const reach = progress * (height + feather);
+  const a = Math.max(0, reach - feather), b = Math.max(reach, 0.01);
+  const toward = maskFromBottom ? 'to top' : 'to bottom';
   const inner = toNight ? '#000' : 'transparent', outer = toNight ? 'transparent' : '#000';
   const mask = progress >= 1 ? (toNight ? 'linear-gradient(#000,#000)' : 'linear-gradient(transparent,transparent)')
-    : `radial-gradient(circle at 50% 50%, ${inner} ${a.toFixed(1)}px, ${outer} ${b.toFixed(1)}px)`;
+    : `linear-gradient(${toward}, ${inner} ${a.toFixed(1)}px, ${outer} ${b.toFixed(1)}px)`;
   nightLayers.forEach((layer) => layer.style.setProperty('--night-mask', mask));
   nightRadius = progress;
   nightShowsInside = toNight;
+  nightFromBottom = maskFromBottom;
   nightAmount = toNight ? Math.min(1, progress * 1.4) : Math.max(0, 1 - progress * 1.4);
   if (progress >= 1) { nightAmount = toNight ? 1 : 0; nightRadius = toNight ? 1 : 0; nightShowsInside = true; }
   globeOrb?.classList.toggle('is-night', toNight ? progress > .55 : progress < .55);
@@ -221,6 +228,8 @@ function setNightMask(progress, toNight) {
 // i maskProgress diu quant ha crescut (0 = res, 1 = tota la pantalla).
 let maskMode = false;
 let maskProgress = 1;
+let maskFromBottom = true;
+let lastSection = 0;
 
 function animateMask(target, mode, onEnd) {
   if (nightAnimation) cancelAnimationFrame(nightAnimation);
@@ -239,7 +248,7 @@ function animateMask(target, mode, onEnd) {
   nightAnimation = requestAnimationFrame(step);
 }
 
-function goToNight(toNight) {
+function goToNight(toNight, scrollingDown = true) {
   if (toNight === isNight) return;
   isNight = toNight;
   if (reduceMotion.matches) {
@@ -252,17 +261,21 @@ function goToNight(toNight) {
     animateMask(0, maskMode, () => { maskMode = toNight; maskProgress = 1; setNightMask(1, toNight); });
     return;
   }
-  if (!nightAnimation) { maskMode = toNight; maskProgress = 0; }
+  if (!nightAnimation) { maskMode = toNight; maskProgress = 0; maskFromBottom = scrollingDown; }
   // Si el cercle s'estava encongint i es torna al mateix estat, continua creixent des d'on era.
   animateMask(1, maskMode);
 }
 
 function updateDayNight() {
-  goToNight(currentSectionIndex() % 2 === 1);
+  const index = currentSectionIndex();
+  const scrollingDown = index >= lastSection;
+  lastSection = index;
+  goToNight(index % 2 === 1, scrollingDown);
 }
 
 window.addEventListener('scroll', updateDayNight, { passive: true });
 window.addEventListener('resize', () => { if (!nightAnimation) setNightMask(1, isNight); });
 isNight = currentSectionIndex() % 2 === 1;
 maskMode = isNight;
+lastSection = currentSectionIndex();
 setNightMask(1, isNight);
