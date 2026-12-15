@@ -70,3 +70,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** no vol que el canvi surti del mig, sinó de la mateixa manera que es fa scroll.
 - **Canvi:** el degradat és ara una franja horitzontal amb la vora molt difuminada. En baixar, el nou color entra per sota i puja; en pujar, entra per dalt i baixa. Si es canvia de sentit a mitja transició, la franja torna per on ha vingut, sense salts. La boleta del món s'enfosqueix o s'aclareix en la mateixa direcció.
 - **Revisió:** proves automàtiques baixant, pujant i baixant-pujant de seguida, amb captures a mitja transició; sense errors. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-16 — El dia i la nit segueixen el scroll
+- **Decideix Oriol:** vol que el canvi flueixi més amb el scroll, que segueixi la pàgina.
+- **Canvi:** el canvi ja no és una animació amb temps propi. La nit va enganxada a les seccions de nit (la recerca i la conclusió, que continua pel peu): la capa que intercanvia els colors dibuixa exactament on són aquestes seccions a la pantalla en cada moment del scroll. La junta entre el dia i la nit és difuminada i el difuminat és més ample com més a prop del mig de la pantalla és la junta; quan la secció està quieta, el color queda net (també al menú). Si t'atures a mig camí, el canvi es queda a mig camí. La boleta del món reprodueix la mateixa franja en petit, i les llums de les ciutats s'encenen on hi ha nit.
+- **Revisió:** captures automàtiques a deu alçades de scroll i amb la roda del ratolí (amb imant), en escriptori i mòbil; colors nets a les quatre seccions en repòs i sense errors. Comprovació visual d'Oriol pendent.

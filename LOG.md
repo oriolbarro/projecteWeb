@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Dia i nit lligats al scroll
+- El canvi dia/nit segueix la pàgina: la nit va enganxada a les seves seccions i avança exactament amb el scroll, amb la junta difuminada. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Dia i nit en la direcció del scroll
 - El canvi dia/nit ja no surt del centre: entra per sota en baixar i per dalt en pujar, i el globus el segueix. Vegeu `docs/loops/01-portada-scroll.md`.
 
