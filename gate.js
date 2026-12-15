@@ -29,7 +29,9 @@
   let spin = 0; // velocitat extra de la roda o el dit, amb inèrcia
   let zoom = 1, hover = 0, hoverTarget = 0;
   let width = 0, height = 0, dpr = 1, baseRadius = 0;
-  let mode = 'idle'; // idle | entering | returning | hidden
+  let mode = 'idle'; // idle | entering | returning | hidden | toMap
+  let centerX = null, centerY = null, radiusOverride = null;
+  let toMap = null;
   let modeStart = 0, last = performance.now(), frame = 0;
 
   const maxZoom = () => Math.hypot(width, height) / (2 * baseRadius) * 1.25;
@@ -46,8 +48,8 @@
   }
 
   function draw() {
-    const r = baseRadius * zoom * (1 + hover * 0.025);
-    const cx = width / 2, cy = height / 2;
+    const r = radiusOverride ?? baseRadius * zoom * (1 + hover * 0.025);
+    const cx = centerX ?? width / 2, cy = centerY ?? height / 2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
@@ -81,6 +83,22 @@
     const dt = Math.min(64, now - last); last = now;
     hover += (hoverTarget - hover) * Math.min(1, dt / 180);
     let speed = BASE_SPEED;
+    if (mode === 'toMap') {
+      // De la bolita de la cantonada a Barcelona: el globus creix, gira fins a Barcelona i hi entra.
+      const t = Math.min(1, (now - modeStart) / toMap.duration);
+      const e = smooth(t);
+      rotation = toMap.fromRotation + (toMap.toRotation - toMap.fromRotation) * Math.min(1, e * 1.25);
+      const r = toMap.r0 * Math.pow(toMap.r1 / toMap.r0, e * e);
+      radiusOverride = r;
+      const tx = width / 2, ty = height / 2 + BARCELONA_Y * r;
+      const move = Math.min(1, e * 1.4);
+      centerX = toMap.x0 + (tx - toMap.x0) * move;
+      centerY = toMap.y0 + (ty - toMap.y0) * move;
+      draw();
+      if (t >= 1) { location.href = toMap.href; return; }
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     if (mode === 'entering' || mode === 'returning') {
       const t = TRANSITION ? Math.min(1, (now - modeStart) / TRANSITION) : 1;
       const eased = smooth(t);
@@ -134,6 +152,36 @@
     start();
   }
   document.querySelectorAll('[data-to-gate]').forEach((link) => link.addEventListener('click', returnToGate));
+
+  // De la web al mapa: la bolita del món s'obre i fa zoom fins a Barcelona.
+  const BARCELONA_LON = 2.17 * Math.PI / 180, BARCELONA_LAT = 41.39 * Math.PI / 180;
+  const BARCELONA_Y = Math.sin(BARCELONA_LAT - tilt);
+  const orb = document.querySelector('.globe-orb');
+  orb?.addEventListener('click', (event) => {
+    if (reduceMotion || mode !== 'hidden' || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    try { sessionStorage.setItem('camins-from-globe', '1'); } catch (e) {}
+    const box = orb.getBoundingClientRect();
+    gate.hidden = false;
+    resize();
+    toMap = {
+      href: orb.getAttribute('href'),
+      duration: 1500,
+      x0: box.left + box.width / 2, y0: box.top + box.height / 2,
+      r0: box.width * 0.36, r1: Math.hypot(width, height) * 1.4,
+      fromRotation: -BARCELONA_LON - 1.6, toRotation: -BARCELONA_LON
+    };
+    mode = 'toMap'; modeStart = performance.now(); spin = 0;
+    gate.classList.add('is-entering', 'is-to-map');
+    orb.style.visibility = 'hidden';
+    start();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted || mode !== 'toMap') return;
+    // Si es torna enrere des del mapa, deixem la web com estava.
+    mode = 'hidden'; centerX = centerY = radiusOverride = null; gate.classList.remove('is-entering', 'is-to-map'); gate.hidden = true;
+    if (orb) orb.style.visibility = '';
+  });
 
   // Roda del ratolí: fa girar el món (amb inèrcia).
   gate.addEventListener('wheel', (event) => {

@@ -29,3 +29,13 @@ La implementació dibuixa els recorreguts sobre el mapa quan els serveis cartogr
 - **Decideix Oriol:** aplicar a tota la web l'estètica i les tipografies de myterra.ai.
 - **Canvi:** panell, filtres, targetes, llegenda i botons del mapa en crema i tinta, amb serif fina i grotesca en majúscules. Els colors de les rutes es mantenen perquè es distingeixin al mapa.
 - **Revisió:** captures automàtiques a 1440×900 i 390×844. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-15 — El mapa amb l'estètica de la web
+- **Decideix Oriol:** el mapa i la web semblaven massa diferents; vol que el mapa segueixi l'estètica general. Accepta combinar totes les propostes.
+- **Canvi:**
+  - Mapa base repintat amb la paleta de la web (terra crema, carrers en gris càlid, aigua i parcs en tons suaus), sense icones ni etiquetes del servei; només etiquetes pròpies de barris i llocs en la serif de la web.
+  - Recorreguts en tinta, distingits pel patró: punts (a peu, com els del globus), línia gruixuda (metro), discontínua (bus) i fina (cotxe). Inici: cercle ple; destinació: cercle amb contorn i punt. Llegenda al mapa (en ordinador) i el mateix patró a les targetes.
+  - Controls +/− rodons amb contorn fi; crèdits i etiquetes en grotesca majúscula.
+  - Transició des de la web: en clicar la boleta del món, el globus de punts creix, gira fins a Barcelona i hi entra; el mapa apareix des d'una vista llunyana i s'acosta fins a la ruta.
+  - Botó Dia/Nit a la capçalera del mapa: de nit s'intercanvien crema i tinta a tota la pàgina i al mapa base. Es recorda la tria.
+- **Revisió:** captures automàtiques (amb el mapa de reserva, perquè a l'entorn de proves el servei de mapes no carrega) i comprovació del mapa real a la web publicada. Comprovació visual d'Oriol pendent.

@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFFCF5">
   <title>Rutes quotidianes — Barcelona</title>
-  <link rel="stylesheet" href="style.css?v=gate2-20261215">
+  <link rel="stylesheet" href="style.css?v=mapa-20261215">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css">
-  <link rel="stylesheet" href="mapa.css?v=gate2-20261215">
+  <link rel="stylesheet" href="mapa.css?v=mapa-20261215">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js" defer></script>
-  <script src="mapa.js?v=gate2-20261215" defer></script>
+  <script src="mapa.js?v=mapa-20261215" defer></script>
 </head>
 <body class="map-page">
+  <script>try{if(localStorage.getItem('camins-map-theme')==='night')document.body.classList.add('map-night');if(sessionStorage.getItem('camins-from-globe')){document.body.classList.add('arrive-from-globe');sessionStorage.removeItem('camins-from-globe')}}catch(e){}</script>
+  <div class="globe-arrival" aria-hidden="true"></div>
   <header class="map-header">
     <a class="map-back" href="index.html"><span aria-hidden="true">←</span> Tornar a la web</a>
-    <a class="map-brand" href="index.html#entrada" title="Torna a l'entrada"><span class="map-brand-long">BARCELONA · RUTES DE CADA DIA</span><span class="map-brand-short">Entrada ◯</span></a>
+    <div class="map-header-right"><button class="map-theme" type="button" aria-pressed="false"><span class="map-theme-icon" aria-hidden="true"></span><span class="map-theme-label">Nit</span></button><a class="map-brand" href="index.html#entrada" title="Torna a l'entrada"><span class="map-brand-long">BARCELONA · RUTES DE CADA DIA</span><span class="map-brand-short">Entrada ◯</span></a></div>
   </header>
   <main class="map-layout">
     <aside class="route-panel">
@@ -35,6 +37,12 @@
     </aside>
     <section class="map-stage" aria-label="Mapa interactiu de Barcelona">
       <div id="route-map" role="application" aria-label="Mapa amb rutes seleccionables de Barcelona"></div>
+      <div class="map-legend" aria-label="Llegenda dels recorreguts">
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-walk"/></svg>A peu</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-metro"/></svg>Metro</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-bus"/></svg>Bus</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-car"/></svg>Cotxe</span>
+      </div>
       <div class="map-caption"><span class="map-live-dot"></span><span id="map-caption-text">Selecciona un recorregut per veure'l al mapa</span><a id="transit-planner" href="https://www.tmb.cat/en/barcelona/journey-planner" target="_blank" rel="noreferrer" hidden>Comprovar a TMB ↗</a></div>
       <div class="route-source">Rutes: OSRM · FOSSGIS · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Informar d’un error</a></div>
       <a class="map-open" id="open-osm" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">Obrir mapa ↗</a>

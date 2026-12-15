@@ -57,3 +57,73 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 @media(max-width:850px){.map-header{height:62px}.route-panel h1{font-size:46px}}
 .map-brand-short{display:none}.map-brand:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:560px){.map-brand-long{display:none}.map-brand-short{display:inline}}
+
+/* ===== Mapa amb l'estètica de la web (2026-12-15) ===== */
+/* Modo nit: intercanvia crema i tinta a tota la pàgina del mapa */
+.map-page{transition:background-color .6s ease,color .6s ease}
+.map-page.map-night{--paper:#1C1917;--ink:#FFFCF5;--soft:#b8b0a7;--muted:#8a837c;--rule:#3a3430;--sage:#25211e}
+.map-header,.route-panel,.route-card,.route-filters,.sustainability-key,.map-caption,.filter-chip{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+.map-header-right{display:flex;align-items:center;gap:18px}
+.map-theme{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);font-family:var(--sans);font-size:11px;text-transform:uppercase;cursor:pointer}
+.map-theme:hover{background:var(--ink);color:var(--paper)}
+.map-theme-icon{width:11px;height:11px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+
+/* Etiquetes de lloc en serif */
+.place-label{pointer-events:none;font-family:var(--serif);font-weight:300;font-size:15px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;text-shadow:0 0 6px var(--paper),0 0 2px var(--paper);transition:opacity .4s ease}
+.place-label.level-0{font-size:13px;color:var(--soft)}
+.place-label.level-2{font-style:italic;font-size:17px;color:var(--soft);letter-spacing:.02em}
+.zoom-far .place-label.level-0{opacity:0}
+.zoom-near .place-label.level-1:not(:first-child){opacity:.85}
+.maplibregl-marker.place-label{z-index:1}
+
+/* Recorregut: tinta, patró segons el mitjà */
+.route-overlay-halo{stroke:var(--paper);stroke-width:11;opacity:.95}
+.route-overlay-line{stroke:var(--ink);stroke-width:4;filter:none}
+.route-overlay[data-mode=walk] .route-overlay-line{stroke-width:5.5;stroke-dasharray:0 10}
+.route-overlay[data-mode=walk] .route-overlay-halo{stroke-width:12;stroke-dasharray:0 10}
+.route-overlay[data-mode=metro] .route-overlay-line{stroke-width:4.5}
+.route-overlay[data-mode=bus] .route-overlay-line{stroke-width:4;stroke-dasharray:12 8;stroke-linecap:butt}
+.route-overlay[data-mode=car] .route-overlay-line{stroke-width:2.2}
+.route-overlay[data-mode=car] .route-overlay-halo{stroke-width:8}
+.route-overlay-start,.route-overlay-end,.route-overlay-end-dot{filter:none}
+.route-overlay-start{fill:var(--ink);stroke:var(--paper);stroke-width:3}
+.route-overlay-end{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.route-overlay-end-dot{fill:var(--ink);stroke:none}
+.route-overlay-line,.route-overlay-halo{transition:stroke .6s ease}
+
+/* Llegenda del mapa i patrons a les targetes */
+.map-legend{position:absolute;z-index:6;top:14px;left:14px;display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 14px;border:1px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:10px;text-transform:uppercase}
+.map-legend span{display:inline-flex;align-items:center;gap:7px}
+.map-legend svg{width:30px;height:8px;overflow:visible}
+.map-legend path{fill:none;stroke:var(--ink);stroke-linecap:round}
+.legend-walk{stroke-width:3.2;stroke-dasharray:0 6.5}.legend-metro{stroke-width:2.6}.legend-bus{stroke-width:2.4;stroke-dasharray:7 4.5;stroke-linecap:butt!important}.legend-car{stroke-width:1.2}
+.route-line i{width:26px;height:4px;border-radius:0;background:none;border-top:2.5px solid var(--ink);transform:translateY(1px)}
+.route-card[data-mode=walk] .route-line i{border:0;height:4px;background:radial-gradient(circle,var(--ink) 1.7px,transparent 2.1px) 0 50%/6.5px 4px repeat-x}
+.route-card[data-mode=bus] .route-line i{border-top:2.5px dashed var(--ink)}
+.route-card[data-mode=car] .route-line i{border-top-width:1px}
+
+/* Controls del mapa amb el mateix llenguatge */
+.maplibregl-ctrl-top-right{top:6px;right:6px}
+.maplibregl-ctrl-group{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.maplibregl-ctrl-group button{width:38px!important;height:38px!important;margin-bottom:7px;border:1px solid var(--ink)!important;border-radius:50%!important;background:var(--paper)!important;transition:background .2s}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--ink)!important}
+.maplibregl-ctrl-group button:hover{background:var(--sage)!important}
+.map-night .maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-attrib,.maplibregl-ctrl-attrib.maplibregl-compact{background:var(--paper)!important;color:var(--soft);font-family:var(--sans);font-size:9px;text-transform:uppercase}
+.maplibregl-ctrl-attrib a{color:var(--soft)!important}
+.map-night .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.map-caption{background:var(--paper)}
+.fallback-controls button{border:1px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:none}
+.fallback-line[data-mode=walk]{stroke-dasharray:0 11;stroke-width:6}.fallback-line[data-mode=bus]{stroke-dasharray:13 9}.fallback-line[data-mode=car]{stroke-width:2.5}
+
+/* Arribada des del globus de la web */
+.globe-arrival{display:none}
+.arrive-from-globe .globe-arrival{position:fixed;inset:0;z-index:500;display:block;pointer-events:none;background:radial-gradient(circle at 50% 50%,#5E5159 0%,#2A2126 55%,#0F0B0D 100%);transition:opacity 1.4s ease .25s}
+.arrive-from-globe.map-ready .globe-arrival{opacity:0}
+
+@media(max-width:850px){.map-legend{display:none}}
+@media(max-width:560px){.map-theme{padding:6px 10px}.map-header-right{gap:12px}}
+.map-stage{background:var(--paper)}
+.map-night .fallback-map{filter:invert(1) hue-rotate(180deg)}
+.route-line strong,.route-line{color:var(--soft)!important}
+.route-source{background:var(--paper)!important;border-color:var(--rule)!important}

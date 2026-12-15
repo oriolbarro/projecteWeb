@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Mapa amb l'estètica de la web
+- Mapa base en crema i tinta, etiquetes en serif, rutes en tinta amb patró per mitjà, controls rodons, transició del globus a Barcelona i mode nit al mapa. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-15 — Girar el món i tornar a l'entrada
 - La roda del ratolí i arrossegar fan girar el globus de l'entrada. Es pot tornar a l'entrada des de la capçalera, el peu, el menú mòbil i el mapa. Vegeu `docs/loops/01-portada-scroll.md`.
 
