@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFFCF5">
   <title>Rutes quotidianes — Barcelona</title>
-  <link rel="stylesheet" href="style.css?v=mapa-20261215">
+  <link rel="stylesheet" href="style.css?v=teu-20261215">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css">
-  <link rel="stylesheet" href="mapa.css?v=mapa2-20261215">
+  <link rel="stylesheet" href="mapa.css?v=teu-20261215">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js" defer></script>
-  <script src="mapa.js?v=mapa2-20261215" defer></script>
+  <script src="mapa-comu.js?v=teu-20261215" defer></script>
+  <script src="mapa.js?v=teu-20261215" defer></script>
 </head>
 <body class="map-page">
   <script>try{if(localStorage.getItem('camins-map-theme')==='night')document.body.classList.add('map-night');if(sessionStorage.getItem('camins-from-globe')){document.body.classList.add('arrive-from-globe');sessionStorage.removeItem('camins-from-globe')}}catch(e){}</script>
@@ -23,6 +24,7 @@
       <p class="map-eyebrow"><span></span> MOBILITAT EN PRIMERA PERSONA</p>
       <h1>Els meus<br><em>recorreguts.</em></h1>
       <p class="map-intro">Des de Vallcarca, els trajectes que connecten casa, estudis, esport i ciutat.</p>
+      <a class="pill map-panel-link" href="el-teu-mapa.html">Dibuixa el teu mapa →</a>
       <div class="route-filters" aria-label="Filtrar rutes">
         <button class="filter-chip active" data-filter="all">Totes</button>
         <button class="filter-chip" data-filter="metro">Metro</button>

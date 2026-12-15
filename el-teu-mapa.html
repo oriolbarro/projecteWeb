@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFCF5">
+  <meta name="description" content="Dibuixa els teus propis recorreguts per Barcelona i compara'n la sostenibilitat.">
+  <title>El teu mapa — Camins de cada dia</title>
+  <link rel="stylesheet" href="style.css?v=teu-20261215">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css">
+  <link rel="stylesheet" href="mapa.css?v=teu-20261215">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js" defer></script>
+  <script src="mapa-comu.js?v=teu-20261215" defer></script>
+  <script src="el-teu-mapa.js?v=teu-20261215" defer></script>
+</head>
+<body class="map-page personal-map">
+  <script>try{if(localStorage.getItem('camins-map-theme')==='night')document.body.classList.add('map-night')}catch(e){}</script>
+  <header class="map-header">
+    <a class="map-back" href="index.html"><span aria-hidden="true">←</span> Tornar a la web</a>
+    <div class="map-header-right"><button class="map-theme" type="button" aria-pressed="false"><span class="map-theme-icon" aria-hidden="true"></span><span class="map-theme-label">Nit</span></button><a class="map-brand" href="mapa.html"><span class="map-brand-long">ELS MEUS RECORREGUTS ↗</span><span class="map-brand-short">Els meus ↗</span></a></div>
+  </header>
+  <main class="map-layout">
+    <aside class="route-panel">
+      <p class="map-eyebrow"><span></span> EL TEU MAPA</p>
+      <h1>Els teus<br>recorreguts.</h1>
+      <p class="map-intro">Escriu d'on surts, on vas i com hi vas. El mapa ho dibuixa i ho compara amb la mateixa escala que els meus trajectes.</p>
+
+      <form class="trip-form" id="trip-form" autocomplete="off" novalidate>
+        <div class="trip-field">
+          <label for="trip-from">D'on surts</label>
+          <input id="trip-from" name="from" type="text" placeholder="Per exemple: Plaça Lesseps" required aria-autocomplete="list" aria-controls="trip-from-list">
+          <ul class="trip-suggestions" id="trip-from-list" role="listbox" hidden></ul>
+        </div>
+        <div class="trip-field">
+          <label for="trip-to">On vas</label>
+          <input id="trip-to" name="to" type="text" placeholder="Per exemple: La Rambla, 30" required aria-autocomplete="list" aria-controls="trip-to-list">
+          <ul class="trip-suggestions" id="trip-to-list" role="listbox" hidden></ul>
+        </div>
+        <fieldset class="trip-field trip-modes">
+          <legend>Com hi vas</legend>
+          <label><input type="radio" name="mode" value="walk" checked><span>A peu</span></label>
+          <label><input type="radio" name="mode" value="bike"><span>Bici</span></label>
+          <label><input type="radio" name="mode" value="metro"><span>Metro</span></label>
+          <label><input type="radio" name="mode" value="bus"><span>Bus</span></label>
+          <label><input type="radio" name="mode" value="car"><span>Cotxe</span></label>
+        </fieldset>
+        <fieldset class="trip-field trip-modes trip-frequency">
+          <legend>Cada quan</legend>
+          <label><input type="radio" name="frequency" value="daily" checked><span>Cada dia</span></label>
+          <label><input type="radio" name="frequency" value="weekly"><span>Cada setmana</span></label>
+          <label><input type="radio" name="frequency" value="once"><span>Puntual</span></label>
+        </fieldset>
+        <button class="pill trip-submit" type="submit">Afegeix al mapa</button>
+        <p class="trip-status" id="trip-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="trip-results" aria-label="Els teus recorreguts">
+        <div class="trip-summary" id="trip-summary" hidden></div>
+        <div class="route-list" id="route-list" aria-live="polite"></div>
+      </section>
+
+      <div class="sustainability-key"><strong>Com llegir la sostenibilitat</strong><span><b>5/5</b> A peu i bici · <b>4/5</b> Metro · <b>3/5</b> Bus · <b>1/5</b> Cotxe</span><p>La mateixa escala orientativa que el meu mapa, basada en els factors de CO₂ operatiu per quilòmetre del <a href="https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/HC_MITECO_2024.pdf" target="_blank" rel="noreferrer">MITECO 2024</a>. No és un càlcul exacte.</p></div>
+      <p class="map-note">Els llocs es busquen amb Photon (OpenStreetMap) i els camins a peu, en bici i en cotxe es calculen amb OSRM. El metro es dibuixa en línia recta i el bus segueix els carrers: tots dos són orientatius, comprova'ls a TMB. <strong>No es guarda res:</strong> quan tanques la pàgina, els teus recorreguts desapareixen.</p>
+    </aside>
+    <section class="map-stage" aria-label="El teu mapa de Barcelona">
+      <div id="route-map" role="application" aria-label="Mapa amb els teus recorreguts"></div>
+      <div class="map-legend" aria-label="Llegenda dels recorreguts">
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-walk"/></svg>A peu</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-bike"/></svg>Bici</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-metro"/></svg>Metro</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-bus"/></svg>Bus</span>
+        <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M3 4H31" class="legend-car"/></svg>Cotxe</span>
+      </div>
+      <div class="map-empty" id="map-empty"><p class="label">Un mapa en blanc</p><p>Afegeix el teu primer recorregut i apareixerà aquí.</p></div>
+      <div class="map-caption"><span class="map-live-dot"></span><span id="map-caption-text">El teu mapa encara és buit</span><a id="transit-planner" href="https://www.tmb.cat/ca/barcelona/planificador-de-rutes" target="_blank" rel="noreferrer" hidden>Comprovar a TMB ↗</a></div>
+    </section>
+  </main>
+</body>
+</html>

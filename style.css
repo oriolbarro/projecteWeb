@@ -113,3 +113,6 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
 .gate[hidden]{display:none!important}
 .gate.is-to-map{background:transparent}
 .gate.is-to-map .gate-brand,.gate.is-to-map .gate-hint,.gate.is-to-map .gate-enter{display:none}
+.pill-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}.closing .pill-row .pill{margin-top:0}
+.pill-quiet{border-color:transparent;text-decoration:underline;text-underline-offset:5px}.pill-quiet:hover{border-color:var(--ink);text-decoration:none}
+@media(max-width:800px){.main-nav{gap:16px}.main-nav a{font-size:11px}}

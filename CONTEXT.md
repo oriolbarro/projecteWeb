@@ -8,6 +8,8 @@ Web estàtica en català sobre mobilitat quotidiana a Barcelona. La portada pres
 - `gate.js` i `globe-dots.js`: pàgina d'entrada i punts de terra del globus gran (generats a partir de Natural Earth, domini públic).
 - `style.css` i `script.js`: identitat visual, adaptació a pantalles petites, navegació i interaccions de portada.
 - `mapa.html`, `mapa.css` i `mapa.js`: mapa, filtres, targetes de ruta, línies i extrems dels trajectes, temps orientatius i escala comparativa de sostenibilitat.
+- `el-teu-mapa.html` i `el-teu-mapa.js`: mapa personal en blanc on el visitant afegeix els seus recorreguts (origen, destinació, mitjà, freqüència). No es guarda res.
+- `mapa-comu.js`: paleta del mapa base, etiquetes de lloc en serif i botó Dia/Nit compartits pels dos mapes.
 - `docs/loops/`: fitxes que documenten decisions i verificació de cada scroll treballat.
 
 ## Estat funcional conegut

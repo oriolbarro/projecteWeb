@@ -7,10 +7,10 @@
   <meta name="description" content="Una investigació breu sobre els hàbits de mobilitat diaris a Barcelona.">
   <title>Mobilitat quotidiana — Barcelona</title>
   <script>document.documentElement.classList.add('js');try{if(location.hash!=='#entrada'&&(sessionStorage.getItem('camins-entered')||location.hash))document.documentElement.classList.add('gate-skip')}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=mapa-20261215">
-  <script src="globe-dots.js?v=mapa-20261215" defer></script>
-  <script src="gate.js?v=mapa-20261215" defer></script>
-  <script src="script.js?v=mapa-20261215" defer></script>
+  <link rel="stylesheet" href="style.css?v=teu-20261215">
+  <script src="globe-dots.js?v=teu-20261215" defer></script>
+  <script src="gate.js?v=teu-20261215" defer></script>
+  <script src="script.js?v=teu-20261215" defer></script>
 </head>
 <body>
   <div class="gate" role="region" aria-label="Entrada">
@@ -33,6 +33,7 @@
       <a href="#preguntes">Les preguntes</a>
       <a href="#conclusio">Conclusió</a>
       <a href="mapa.html">El mapa</a>
+      <a href="el-teu-mapa.html">El teu mapa</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Obre el menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
@@ -65,7 +66,7 @@
     <section class="closing section-shell" id="conclusio" aria-labelledby="closing-title">
       <p class="label">Una passejada comença amb una pregunta</p>
       <h2 id="closing-title" class="display">Un petit canvi també compta.</h2>
-      <a class="pill" href="mapa.html">Explora els recorreguts</a>
+      <div class="pill-row"><a class="pill" href="mapa.html">Explora els meus recorreguts</a><a class="pill pill-quiet" href="el-teu-mapa.html">Dibuixa el teu mapa</a></div>
     </section>
   </main>
 
@@ -79,6 +80,6 @@
     </dl>
     <p class="footer-links"><a class="footer-top" href="#inici">Torna a l'inici ↑</a><a class="footer-top" href="#entrada" data-to-gate>Torna a l'entrada ◯</a></p>
   </footer>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a><a href="mapa.html">El mapa</a><a href="#entrada" data-to-gate>Entrada</a></nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegació mòbil" hidden><a href="#recerca">La recerca</a><a href="#preguntes">Les preguntes</a><a href="#conclusio">Conclusió</a><a href="mapa.html">El mapa</a><a href="el-teu-mapa.html">El teu mapa</a><a href="#entrada" data-to-gate>Entrada</a></nav>
 </body>
 </html>

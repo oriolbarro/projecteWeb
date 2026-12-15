@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Apartat «El teu mapa»
+- Nova pàgina on qui visita la web dibuixa els seus recorreguts (origen, destinació, mitjà i freqüència) amb el mateix estil i escala de sostenibilitat que el meu mapa. No es guarda res. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-15 — Mapa amb l'estètica de la web
 - Mapa base en crema i tinta, etiquetes en serif, rutes en tinta amb patró per mitjà, controls rodons, transició del globus a Barcelona i mode nit al mapa. Vegeu `docs/loops/02-mapa-scroll.md`.
 
