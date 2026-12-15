@@ -113,7 +113,7 @@ const placeCache = new Map();
 async function searchPlaces(query) {
   const key = query.trim().toLowerCase();
   if (placeCache.has(key)) return placeCache.get(key);
-  const params = new URLSearchParams({ q: query, limit: '5', lat: '41.395', lon: '2.17' });
+  const params = new URLSearchParams({ q: query, limit: '10', lat: '41.395', lon: '2.17' });
   const response = await fetch(`https://photon.komoot.io/api/?${params}`, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('search');
   const data = await response.json();
@@ -124,8 +124,10 @@ async function searchPlaces(query) {
     const detail = [p.name && street ? street : '', p.district || p.locality || '', p.city && p.city !== name ? p.city : ''].filter(Boolean).join(', ');
     return { name, detail, coordinates: feature.geometry.coordinates };
   });
-  placeCache.set(key, places);
-  return places;
+  const seen = new Set();
+  const unique = places.filter((place) => { const id = `${place.name}|${place.detail}`.toLowerCase(); if (seen.has(id)) return false; seen.add(id); return true; }).slice(0, 5);
+  placeCache.set(key, unique);
+  return unique;
 }
 
 function setupAutocomplete(input, list) {
