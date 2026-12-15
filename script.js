@@ -217,19 +217,44 @@ function setNightMask(progress, toNight) {
   drawGlobe();
 }
 
+// Estat visual de la transició: el cercle que surt del centre és «nit» (maskMode = true) o «dia»,
+// i maskProgress diu quant ha crescut (0 = res, 1 = tota la pantalla).
+let maskMode = false;
+let maskProgress = 1;
+
+function animateMask(target, mode, onEnd) {
+  if (nightAnimation) cancelAnimationFrame(nightAnimation);
+  const from = maskProgress;
+  const duration = Math.max(700, NIGHT_DURATION * Math.abs(target - from));
+  const startTime = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = (1 - Math.cos(Math.PI * t)) / 2;
+    maskProgress = from + (target - from) * eased;
+    setNightMask(maskProgress, mode);
+    if (t < 1) { nightAnimation = requestAnimationFrame(step); return; }
+    nightAnimation = 0;
+    onEnd?.();
+  };
+  nightAnimation = requestAnimationFrame(step);
+}
+
 function goToNight(toNight) {
   if (toNight === isNight) return;
   isNight = toNight;
-  if (nightAnimation) cancelAnimationFrame(nightAnimation);
-  if (reduceMotion.matches) { setNightMask(1, toNight); return; }
-  const startTime = performance.now();
-  const step = (now) => {
-    const t = Math.min(1, (now - startTime) / NIGHT_DURATION);
-    const eased = (1 - Math.cos(Math.PI * t)) / 2;
-    setNightMask(eased, toNight);
-    nightAnimation = t < 1 ? requestAnimationFrame(step) : 0;
-  };
-  nightAnimation = requestAnimationFrame(step);
+  if (reduceMotion.matches) {
+    if (nightAnimation) cancelAnimationFrame(nightAnimation);
+    nightAnimation = 0; maskMode = toNight; maskProgress = 1; setNightMask(1, toNight); return;
+  }
+  if (nightAnimation && maskMode !== toNight) {
+    // Canvi de sentit a mitja transició (scroll ràpid): el cercle torna a encongir-se cap al centre,
+    // sense salts. Fora del cercle ja hi ha l'estat al qual tornem.
+    animateMask(0, maskMode, () => { maskMode = toNight; maskProgress = 1; setNightMask(1, toNight); });
+    return;
+  }
+  if (!nightAnimation) { maskMode = toNight; maskProgress = 0; }
+  // Si el cercle s'estava encongint i es torna al mateix estat, continua creixent des d'on era.
+  animateMask(1, maskMode);
 }
 
 function updateDayNight() {
@@ -237,6 +262,7 @@ function updateDayNight() {
 }
 
 window.addEventListener('scroll', updateDayNight, { passive: true });
-window.addEventListener('resize', () => setNightMask(1, isNight));
+window.addEventListener('resize', () => { if (!nightAnimation) setNightMask(1, isNight); });
 isNight = currentSectionIndex() % 2 === 1;
+maskMode = isNight;
 setNightMask(1, isNight);

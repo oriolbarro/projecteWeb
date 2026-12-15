@@ -59,3 +59,9 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** la boleta petita del món ha de ser com la de la pàgina d'entrada però en petit.
 - **Canvi:** la boleta de la cantonada ara és la mateixa esfera fosca de punts (mateixos punts de Natural Earth, un de cada dos perquè es llegeixi en petit, mateixa inclinació i brillantor). Gira a poc a poc com la gran (una volta cada minut aprox.) i el scroll l'empeny una mica. Es manté la nit sincronitzada amb les llums de ciutats.
 - **Revisió:** captures de la boleta de dia, durant la transició i de nit, sense errors. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-15 — Transició de baix a dalt i scroll ràpid
+- **Decideix Oriol:** provar el degradat d'un scroll a l'altre anant de baix a dalt.
+- **Revisió:** de baix a dalt i a poc a poc funcionava bé. Amb scroll ràpid, si es canviava de secció abans d'acabar la transició, l'anterior es completava de cop (pantalla sencera crema o tinta) i en començava una de nova: es veia un parpelleig.
+- **Canvi:** la transició guarda on és. Si es canvia de sentit a mig camí, el cercle torna a encongir-se cap al centre des d'on era, i si es torna a canviar, continua creixent; la durada és proporcional al que falta.
+- **Revisió posterior:** proves automàtiques pujant a poc a poc, pujant ràpid, i baixant i pujant de seguida; sense salts ni errors. Comprovació visual d'Oriol pendent.

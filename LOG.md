@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-15 — Transició sense salts amb scroll ràpid
+- El degradat dia/nit ja no salta si es canvia de secció abans que acabi: s'inverteix suaument des d'on era. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-15 — Boleta del món de punts
 - La boleta de la cantonada és ara la mateixa esfera de punts que l'entrada, en petit, i gira a poc a poc. Vegeu `docs/loops/01-portada-scroll.md`.
 
