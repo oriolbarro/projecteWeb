@@ -127,3 +127,4 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 .map-night .fallback-map{filter:invert(1) hue-rotate(180deg)}
 .route-line strong,.route-line{color:var(--soft)!important}
 .route-source{background:var(--paper)!important;border-color:var(--rule)!important}
+.arrive-from-globe .globe-arrival{z-index:2000}
