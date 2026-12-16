@@ -85,3 +85,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** l'imant encara ha de ser més subtil i més fluid.
 - **Canvi:** es treu el `scroll-snap` del navegador, que no deixa ajustar ni la força ni la velocitat, i es fa un imant amb JavaScript. Només actua quan deixes de fer scroll i la pàgina ha quedat a menys d'un 18 % de la pantalla de l'inici d'una secció (o del final de la pàgina): hi llisca amb una corba que frena molt suau (0,5–1,1 s segons la distància). Lluny de les seccions no fa res. Qualsevol gest nou (roda, tecla, tocar la pantalla) l'atura. Amb «reduir el moviment» no actua.
 - **Revisió:** proves automàtiques seguint la posició cada 100 ms: un moviment petit torna a la secció lliscant, a mig camí es queda quiet i a prop de la secció següent hi llisca. Sense errors. Comprovació d'Oriol pendent.
+
+## Ajust 2026-12-16 — Scroll fluid amb inèrcia
+- **Decideix Oriol:** el scroll ha de fluir més.
+- **Canvi:** amb ratolí o trackpad, la roda ja no mou la pàgina a salts: cada moviment fixa un objectiu i la pàgina hi arriba amb inèrcia, frenant a poc a poc. L'imant forma part del mateix moviment: quan pares (320 ms sense roda), si l'objectiu ha quedat a prop d'una secció, la inèrcia l'hi porta. Els enllaços del menú fan servir el mateix moviment. Teclat, barra de desplaçament i pantalles tàctils mantenen el scroll natiu, amb l'imant suau en aturar-se. Amb «reduir el moviment», scroll natiu sense imant.
+- **Revisió:** proves automàtiques amb clics de roda seguits, seguint la posició cada 90 ms: avança i frena suau, es queda a mig camí quan és lluny d'una secció i encaixa sense un segon moviment quan és a prop; menú i tecla Inici funcionen. Sense errors. Comprovació d'Oriol pendent.

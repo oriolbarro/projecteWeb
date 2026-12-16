@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Scroll fluid amb inèrcia
+- La roda del ratolí mou la pàgina amb inèrcia i l'imant forma part del mateix moviment. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-16 — Imant propi més fluid
 - Imant entre seccions fet amb JavaScript: només llisca suaument quan s'està a prop d'una secció i s'atura amb qualsevol gest. Vegeu `docs/loops/01-portada-scroll.md`.
 

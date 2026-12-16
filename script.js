@@ -250,51 +250,88 @@ window.addEventListener('scroll', updateDayNight, { passive: true }); // al mate
 window.addEventListener('resize', requestDayNight);
 updateDayNight();
 
-// Imant suau entre seccions: quan deixes de fer scroll i la pàgina ha quedat a prop de l'inici
-// d'una secció, hi llisca a poc a poc. Si et quedes lluny, no fa res. Qualsevol gest nou l'atura.
+// Scroll fluid i imant suau entre seccions.
+// · Amb ratolí o trackpad: la roda no fa salts; la pàgina persegueix l'objectiu amb inèrcia i frena a poc a poc.
+//   Quan pares, si l'objectiu ha quedat a prop d'una secció, la mateixa inèrcia l'hi porta.
+// · En pantalles tàctils: scroll natiu del sistema i, en aturar-se a prop d'una secció, hi llisca suaument.
+// · Amb «reduir el moviment», scroll natiu sense imant.
 (() => {
+  const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = window.matchMedia('(pointer: coarse)');
   const sections = [...document.querySelectorAll('main > section')];
-  if (!sections.length) return;
-  let idleTimer = 0, glideFrame = 0, gliding = false;
+  if (!sections.length || reduce.matches) return;
 
+  const gateOpen = () => !root.classList.contains('gate-skip') && !!document.querySelector('.gate:not([hidden])');
   const headerHeight = () => document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-  function targets() {
+  const maxScroll = () => root.scrollHeight - window.innerHeight;
+  const clamp = (v) => Math.max(0, Math.min(maxScroll(), v));
+  function stops() {
     const offset = headerHeight();
     const list = sections.map((section) => Math.round(section.getBoundingClientRect().top + window.scrollY - offset));
-    list.push(document.documentElement.scrollHeight - window.innerHeight); // el final de la pàgina (peu)
+    list.push(maxScroll());
     return list;
   }
-  function stopGlide() { if (glideFrame) cancelAnimationFrame(glideFrame); glideFrame = 0; gliding = false; }
-  function glideTo(target) {
-    const start = window.scrollY, distance = target - start;
-    if (Math.abs(distance) < 2) return;
-    const duration = Math.min(1100, 520 + Math.abs(distance) * 0.9);
-    const t0 = performance.now();
-    gliding = true;
-    const html = document.documentElement;
-    const previous = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    const step = (now) => {
-      const t = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - t, 3); // surt de seguida i frena molt suau
-      window.scrollTo(0, start + distance * eased);
-      if (t < 1 && gliding) { glideFrame = requestAnimationFrame(step); return; }
-      html.style.scrollBehavior = previous; glideFrame = 0; gliding = false;
-    };
-    glideFrame = requestAnimationFrame(step);
-  }
-  function settle() {
-    if (gliding || reduce.matches || !document.documentElement.classList.contains('gate-skip') && document.querySelector('.gate:not([hidden])')) return;
-    const y = window.scrollY, reach = window.innerHeight * 0.18;
+  function nearestStop(y) {
+    const reach = window.innerHeight * 0.18;
     let best = null;
-    for (const t of targets()) if (Math.abs(t - y) < reach && (best === null || Math.abs(t - y) < Math.abs(best - y))) best = t;
-    if (best !== null) glideTo(best);
+    for (const t of stops()) if (Math.abs(t - y) < reach && (best === null || Math.abs(t - y) < Math.abs(best - y))) best = t;
+    return best;
   }
+
+  let target = window.scrollY, current = window.scrollY, frame = 0, last = 0, idle = 0, engineScroll = false;
+  root.style.scrollBehavior = 'auto';
+
+  function tick(now) {
+    const dt = Math.min(48, now - (last || now)); last = now;
+    const ease = 1 - Math.pow(1 - 0.085, dt / 16.67 || 1);
+    current += (target - current) * ease;
+    if (Math.abs(target - current) < 0.4) current = target;
+    engineScroll = true; window.scrollTo(0, current); engineScroll = false;
+    if (current !== target) { frame = requestAnimationFrame(tick); return; }
+    frame = 0; last = 0;
+  }
+  function run() { if (!frame) { last = 0; frame = requestAnimationFrame(tick); } }
+  function settleSoon(delay) {
+    clearTimeout(idle);
+    idle = setTimeout(() => { const stop = nearestStop(target); if (stop !== null && stop !== target) { target = stop; run(); } }, delay);
+  }
+
+  if (!touch.matches) {
+    window.addEventListener('wheel', (event) => {
+      if (event.ctrlKey || gateOpen() || event.defaultPrevented) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
+      if (!frame) { current = window.scrollY; target = current; }
+      target = clamp(target + event.deltaY * unit);
+      run();
+      settleSoon(320);
+    }, { passive: false });
+    // Enllaços interns (#seccio): també amb el mateix moviment fluid.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.hasAttribute('data-to-gate') || event.defaultPrevented) return;
+      const section = document.querySelector(link.getAttribute('href'));
+      if (!section) return;
+      event.preventDefault();
+      if (!frame) current = window.scrollY;
+      target = clamp(section.getBoundingClientRect().top + window.scrollY - headerHeight());
+      run();
+      history.replaceState(null, '', link.getAttribute('href'));
+    });
+  }
+
+  // Qualsevol altre scroll (teclat, barra, dit): el motor se sincronitza i, en aturar-se, imant suau.
   window.addEventListener('scroll', () => {
-    if (gliding) return;
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(settle, 160);
+    // Els scrolls que fa el motor arriben una mica després: si la posició és la que el motor ha posat, s'ignoren.
+    if (engineScroll || Math.abs(window.scrollY - current) < 2) return;
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    current = target = window.scrollY;
+    settleSoon(touch.matches ? 140 : 220);
   }, { passive: true });
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, stopGlide, { passive: true }));
+  ['touchstart', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, () => {
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    clearTimeout(idle);
+    current = target = window.scrollY;
+  }, { passive: true }));
 })();
