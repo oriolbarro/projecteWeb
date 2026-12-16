@@ -168,3 +168,39 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 @media(max-width:560px){.trip-form{padding:16px}.summary-number{font-size:24px}.map-empty{max-width:240px;font-size:16px;padding:16px 18px}}
 .map-stage #route-map{background:var(--paper)}
 .map-unavailable~.map-empty{display:none}
+
+/* ===== Pantalles grans (a partir de 1600 px): el panel i els textos del mapa creixen amb la pantalla ===== */
+@media(min-width:1600px){
+  .map-header{height:max(68px,4.2vw)}
+  .map-layout{height:calc(100vh - max(68px,4.2vw));grid-template-columns:clamp(420px,27vw,720px) 1fr}
+  .map-back,.map-brand,.map-theme{font-size:max(12px,.7vw)}
+  .map-eyebrow{font-size:max(11px,.62vw)}
+  .route-panel h1{font-size:max(64px,3.6vw)}
+  .map-intro{font-size:max(20px,1.15vw)}
+  .filter-chip,.trip-modes span{font-size:max(11px,.64vw);padding:max(9px,.55vw) max(15px,.9vw)}
+  .route-title{font-size:max(13px,.74vw)}
+  .route-card-meta{font-size:max(15px,.86vw)}
+  .route-mode,.route-line,.route-sustainability{font-size:max(10px,.56vw)}
+  .route-time{font-size:max(12px,.7vw)}
+  .sustainability-key,.map-note{font-size:max(14px,.78vw)}
+  .map-legend,.map-caption{font-size:max(10px,.6vw)}
+  .place-label{font-size:max(15px,.86vw)}
+  .trip-field input[type=text]{font-size:max(19px,1.05vw)}
+  .trip-field>label,.trip-field legend{font-size:max(11px,.62vw)}
+  .summary-number{font-size:max(30px,1.7vw)}
+}
+
+/* ===== Mòbil en horitzontal (pantalla baixa): panell a l'esquerra i mapa a la dreta ===== */
+@media(max-width:1000px) and (orientation:landscape) and (max-height:560px){
+  .map-page{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  .map-header{position:static;height:52px;padding:0 16px}
+  .map-layout{display:grid;grid-template-columns:minmax(280px,44%) 1fr;grid-template-rows:none;height:calc(100dvh - 52px);min-height:0}
+  .map-stage{order:0;position:relative;top:auto;height:auto;min-height:0;border-bottom:0;border-left:1px solid var(--rule)}
+  .route-panel{overflow-y:auto;padding:18px 18px 22px}
+  .route-panel h1{font-size:34px;margin:12px 0 10px}
+  .map-intro{font-size:16px}
+  .route-filters{top:-18px;margin-inline:-18px;padding-inline:18px}
+  .map-legend{display:none}
+  .map-caption{max-width:calc(100% - 120px)}
+  .trip-form{padding:14px;gap:12px;margin:18px 0}
+}

@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Adaptació a cada pantalla
+- Revisada la web en mòbils, tauletes, portàtils i pantalles grans. En pantalles de més de 1600 px tot escala amb l'amplada; amb el mòbil en horitzontal els mapes posen el panell al costat. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-16 — Difuminat suau i imant de seccions
 - Junta dia/nit més ampla i amb corba suau. L'imant sempre col·loca una secció segons la direcció del gest. Vegeu `docs/loops/01-portada-scroll.md`.
 

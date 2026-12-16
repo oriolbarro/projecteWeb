@@ -127,7 +127,10 @@ function drawGlobe() {
 // Gira a poc a poc, com el gran (una volta cada ~1 minut); el scroll l'empeny una mica més.
 if (globe) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  globe.width = globe.height = Math.round(52 * dpr * 1.25);
+  // Resolució segons la mida real de la boleta (més gran en pantalles grans) i la densitat de la pantalla.
+  const sizeGlobe = () => { const px = Math.round((globe.clientWidth || 52) * dpr * 1.25); if (globe.width !== px) { globe.width = globe.height = px; drawGlobe(); } };
+  sizeGlobe();
+  window.addEventListener('resize', sizeGlobe);
   let lastSpin = performance.now();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const idleSpin = (now) => {

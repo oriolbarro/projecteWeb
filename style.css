@@ -116,3 +116,28 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
 .pill-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}.closing .pill-row .pill{margin-top:0}
 .pill-quiet{border-color:transparent;text-decoration:underline;text-underline-offset:5px}.pill-quiet:hover{border-color:var(--ink);text-decoration:none}
 @media(max-width:800px){.main-nav{gap:16px}.main-nav a{font-size:11px}}
+
+/* ===== Pantalles grans (a partir de 1600 px): la web escala amb l'amplada de la pantalla ===== */
+@media(min-width:1600px){
+  :root{--page:min(74vw,2100px);--header:max(76px,4.6vw)}
+  .wordmark,.gate-brand{font-size:max(13px,.74vw)}
+  .main-nav{gap:max(32px,2vw)}.main-nav a{font-size:max(12px,.68vw)}
+  .label{font-size:max(11px,.64vw);margin-bottom:max(28px,1.6vw)}
+  .hero h1{font-size:min(6.6vw,12svh)}
+  .lead{font-size:min(2.05vw,4.8svh);margin-top:max(32px,1.8vw)}
+  .intro h2,.principles h2{font-size:min(2.7vw,6.4svh)}
+  .display{font-size:min(6.2vw,11.5svh)}
+  .question-list{margin-top:max(32px,3.4svh)}
+  .question-number{font-size:max(11px,.62vw)}
+  .question-list h3{font-size:max(21px,1.2vw)}
+  .question-list p{font-size:max(22px,1.25vw)}
+  .pill{min-height:max(54px,3.3vw);padding:0 max(34px,2.1vw);font-size:max(19px,1.05vw);border-radius:max(14px,.85vw)}
+  .pill-row{gap:max(14px,.9vw);margin-top:max(44px,2.6vw)}
+  .scroll-cue{width:max(46px,2.7vw);height:max(46px,2.7vw);font-size:max(16px,.95vw);margin-top:max(44px,2.6vw)}
+  .globe-orb{width:max(66px,4vw);height:max(66px,4vw);right:max(24px,1.5vw);bottom:max(24px,1.5vw)}
+  .globe-spin{width:max(52px,3.15vw);height:max(52px,3.15vw)}
+  .footer-title{font-size:max(13px,.74vw)}
+  .credits dt{font-size:max(10px,.58vw)}.credits dd{font-size:max(14px,.8vw)}
+  .footer-top{font-size:max(11px,.64vw)}
+  .gate-hint{font-size:max(12px,.66vw)}
+}
