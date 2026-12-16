@@ -202,23 +202,36 @@ function featherAt(y, height, top, max) {
   return Math.max(0, Math.min(max, 2 * Math.min(y - top, height - y)));
 }
 
+// Corba suau (smoothstep): el canvi comença i acaba molt a poc a poc, sense vores marcades.
+const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
+
 // Quanta «nit» hi ha a una alçada de la pantalla (0 = dia, 1 = nit).
 function nightAt(y, bands, edges) {
   let v = 0;
   for (const [top, bottom] of bands) {
     const ft = edges(top), fb = bottom === Infinity ? 0 : edges(bottom);
-    const rise = ft ? Math.min(1, Math.max(0, (y - (top - ft / 2)) / ft)) : (y >= top ? 1 : 0);
-    const fall = bottom === Infinity ? 1 : fb ? Math.min(1, Math.max(0, ((bottom + fb / 2) - y) / fb)) : (y <= bottom ? 1 : 0);
+    const rise = ft ? smooth((y - (top - ft / 2)) / ft) : (y >= top ? 1 : 0);
+    const fall = bottom === Infinity ? 1 : fb ? smooth(((bottom + fb / 2) - y) / fb) : (y <= bottom ? 1 : 0);
     v = Math.max(v, Math.min(rise, fall));
   }
   return v;
+}
+
+// Passos del degradat amb la mateixa corba suau (de dia a nit, o al revés).
+function rampStops(from, to, rising) {
+  const out = [];
+  for (const f of [0, .12, .25, .38, .5, .62, .75, .88, 1]) {
+    const a = rising ? smooth(f) : 1 - smooth(f);
+    out.push(`rgba(0,0,0,${a.toFixed(3)}) ${(from + (to - from) * f).toFixed(1)}px`);
+  }
+  return out;
 }
 
 function updateDayNight() {
   nightFrame = 0;
   const height = window.innerHeight;
   const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
-  const maxFeather = Math.max(220, height * 0.45);
+  const maxFeather = height * 0.95; // al mig de la pantalla, el canvi ocupa gairebé tota l'alçada
   const edges = (y) => featherAt(y, height, headerBottom, maxFeather);
   // Si una secció de nit ja ha arribat sota el menú, la nit també cobreix el menú.
   // Si una secció de nit ja ha deixat enrere el menú, tampoc no el cobreix.
@@ -228,9 +241,11 @@ function updateDayNight() {
     const ft = edges(top), fb = bottom === Infinity ? 0 : edges(bottom);
     if (bottom !== Infinity && bottom + fb / 2 < 0) continue;
     if (top - ft / 2 > height) continue;
-    stops.push(`transparent ${(top - ft / 2).toFixed(1)}px`, `#000 ${(top + ft / 2).toFixed(1)}px`);
+    if (ft) stops.push(...rampStops(top - ft / 2, top + ft / 2, true));
+    else stops.push(`transparent ${top.toFixed(1)}px`, `#000 ${top.toFixed(1)}px`);
     if (bottom === Infinity) stops.push('#000 100%');
-    else stops.push(`#000 ${(bottom - fb / 2).toFixed(1)}px`, `transparent ${(bottom + fb / 2).toFixed(1)}px`);
+    else if (fb) stops.push(...rampStops(bottom - fb / 2, bottom + fb / 2, false));
+    else stops.push(`#000 ${bottom.toFixed(1)}px`, `transparent ${bottom.toFixed(1)}px`);
   }
   if (!stops.at(-1).endsWith('100%')) stops.push('transparent 100%');
   const mask = stops.length > 2 ? `linear-gradient(to bottom, ${stops.join(', ')})` : 'linear-gradient(transparent, transparent)';
@@ -268,18 +283,26 @@ updateDayNight();
   const clamp = (v) => Math.max(0, Math.min(maxScroll(), v));
   function stops() {
     const offset = headerHeight();
-    const list = sections.map((section) => Math.round(section.getBoundingClientRect().top + window.scrollY - offset));
+    // offsetTop no té en compte el petit desplaçament de l'animació d'aparició, així que la posició és l'exacta.
+    const pageTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+    const list = sections.map((section) => Math.round(pageTop(section) - offset));
     list.push(maxScroll());
     return list;
   }
-  function nearestStop(y) {
-    const reach = window.innerHeight * 0.18;
-    let best = null;
-    for (const t of stops()) if (Math.abs(t - y) < reach && (best === null || Math.abs(t - y) < Math.abs(best - y))) best = t;
-    return best;
+  // Tria la secció on ha d'acabar el gest: si t'has mogut una mica (més d'un 10 % de la pantalla)
+  // cap avall o cap amunt, la següent en aquella direcció (la més propera a on anaves);
+  // si gairebé no t'has mogut, la mateixa d'on has sortit.
+  function chooseStop(from, to) {
+    const list = stops();
+    const delta = to - from, threshold = window.innerHeight * 0.1;
+    const nearest = (y, pool) => pool.reduce((best, t) => (best === null || Math.abs(t - y) < Math.abs(best - y) ? t : best), null);
+    if (delta > threshold) return nearest(to, list.filter((t) => t > from + 4)) ?? nearest(to, list);
+    if (delta < -threshold) return nearest(to, list.filter((t) => t < from - 4)) ?? nearest(to, list);
+    return nearest(from, list);
   }
 
   let target = window.scrollY, current = window.scrollY, frame = 0, last = 0, idle = 0, engineScroll = false;
+  let gestureStart = null; // on era la pàgina quan ha començat el gest
   root.style.scrollBehavior = 'auto';
 
   function tick(now) {
@@ -292,9 +315,15 @@ updateDayNight();
     frame = 0; last = 0;
   }
   function run() { if (!frame) { last = 0; frame = requestAnimationFrame(tick); } }
+  function beginGesture() { if (gestureStart === null) gestureStart = window.scrollY; }
   function settleSoon(delay) {
     clearTimeout(idle);
-    idle = setTimeout(() => { const stop = nearestStop(target); if (stop !== null && stop !== target) { target = stop; run(); } }, delay);
+    idle = setTimeout(() => {
+      const from = gestureStart ?? target;
+      gestureStart = null;
+      const stop = chooseStop(from, target);
+      if (stop !== null && Math.abs(stop - target) > 1) { if (!frame) current = window.scrollY; target = stop; run(); }
+    }, delay);
   }
 
   if (!touch.matches) {
@@ -303,9 +332,10 @@ updateDayNight();
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
       if (!frame) { current = window.scrollY; target = current; }
+      beginGesture();
       target = clamp(target + event.deltaY * unit);
       run();
-      settleSoon(320);
+      settleSoon(200);
     }, { passive: false });
     // Enllaços interns (#seccio): també amb el mateix moviment fluid.
     document.addEventListener('click', (event) => {
@@ -315,7 +345,8 @@ updateDayNight();
       if (!section) return;
       event.preventDefault();
       if (!frame) current = window.scrollY;
-      target = clamp(section.getBoundingClientRect().top + window.scrollY - headerHeight());
+      let y = 0; for (let n = section; n; n = n.offsetParent) y += n.offsetTop;
+      target = clamp(y - headerHeight());
       run();
       history.replaceState(null, '', link.getAttribute('href'));
     });
@@ -326,12 +357,14 @@ updateDayNight();
     // Els scrolls que fa el motor arriben una mica després: si la posició és la que el motor ha posat, s'ignoren.
     if (engineScroll || Math.abs(window.scrollY - current) < 2) return;
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    beginGesture();
     current = target = window.scrollY;
-    settleSoon(touch.matches ? 140 : 220);
+    settleSoon(touch.matches ? 160 : 240);
   }, { passive: true });
   ['touchstart', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, () => {
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
     clearTimeout(idle);
+    gestureStart = null;
     current = target = window.scrollY;
   }, { passive: true }));
 })();

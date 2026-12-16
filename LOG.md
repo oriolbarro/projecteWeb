@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Difuminat suau i imant de seccions
+- Junta dia/nit més ampla i amb corba suau. L'imant sempre col·loca una secció segons la direcció del gest. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-16 — Scroll fluid amb inèrcia
 - La roda del ratolí mou la pàgina amb inèrcia i l'imant forma part del mateix moviment. Vegeu `docs/loops/01-portada-scroll.md`.
 

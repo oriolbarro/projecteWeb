@@ -90,3 +90,10 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** el scroll ha de fluir més.
 - **Canvi:** amb ratolí o trackpad, la roda ja no mou la pàgina a salts: cada moviment fixa un objectiu i la pàgina hi arriba amb inèrcia, frenant a poc a poc. L'imant forma part del mateix moviment: quan pares (320 ms sense roda), si l'objectiu ha quedat a prop d'una secció, la inèrcia l'hi porta. Els enllaços del menú fan servir el mateix moviment. Teclat, barra de desplaçament i pantalles tàctils mantenen el scroll natiu, amb l'imant suau en aturar-se. Amb «reduir el moviment», scroll natiu sense imant.
 - **Revisió:** proves automàtiques amb clics de roda seguits, seguint la posició cada 90 ms: avança i frena suau, es queda a mig camí quan és lluny d'una secció i encaixa sense un segon moviment quan és a prop; menú i tecla Inici funcionen. Sense errors. Comprovació d'Oriol pendent.
+
+## Ajust 2026-12-16 — Difuminat més suau i imant que sempre col·loca una secció
+- **Decideix Oriol:** vol el difuminat més suau i transitori, i que les pàgines tinguin un imant que funcioni bé.
+- **Canvi:**
+  - Difuminat: la junta dia/nit pot ocupar fins al 95 % de l'alçada quan passa pel mig de la pantalla (abans un 45 %) i segueix una corba suau (smoothstep) en lloc d'una línia recta. Amb la secció quieta, el color continua net.
+  - Imant: en acabar el gest, sempre col·loca una secció. Si t'has mogut més d'un 10 % de la pantalla, va a la secció següent en aquella direcció (la més propera a on anaves); si gairebé no t'has mogut, torna a la d'on has sortit. Ho fa amb la mateixa inèrcia de la roda. Les posicions es calculen sense l'animació d'aparició, així que l'encaix és exacte.
+- **Revisió:** proves automàtiques: mig clic torna a la secció, un clic avall o amunt va a la següent o l'anterior, un gest llarg acaba a la més propera, AvPàg funciona; captures del degradat a cinc alçades. Sense errors. Comprovació d'Oriol pendent.
