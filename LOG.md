@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Imant més subtil
+- L'imant del scroll passa d'obligatori a proximitat també en escriptori. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-16 — Dia i nit lligats al scroll
 - El canvi dia/nit segueix la pàgina: la nit va enganxada a les seves seccions i avança exactament amb el scroll, amb la junta difuminada. Vegeu `docs/loops/01-portada-scroll.md`.
 

@@ -75,3 +75,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol que el canvi flueixi més amb el scroll, que segueixi la pàgina.
 - **Canvi:** el canvi ja no és una animació amb temps propi. La nit va enganxada a les seccions de nit (la recerca i la conclusió, que continua pel peu): la capa que intercanvia els colors dibuixa exactament on són aquestes seccions a la pantalla en cada moment del scroll. La junta entre el dia i la nit és difuminada i el difuminat és més ample com més a prop del mig de la pantalla és la junta; quan la secció està quieta, el color queda net (també al menú). Si t'atures a mig camí, el canvi es queda a mig camí. La boleta del món reprodueix la mateixa franja en petit, i les llums de les ciutats s'encenen on hi ha nit.
 - **Revisió:** captures automàtiques a deu alçades de scroll i amb la roda del ratolí (amb imant), en escriptori i mòbil; colors nets a les quatre seccions en repòs i sense errors. Comprovació visual d'Oriol pendent.
+
+## Ajust 2026-12-16 — Imant més subtil
+- **Decideix Oriol:** vol que l'imant entre secció i secció sigui més subtil.
+- **Canvi:** en escriptori l'imant era obligatori (sempre portava a la secció següent). Ara és de proximitat, com ja era en mòbil: només encaixa la secció quan ja hi ets a prop; si et quedes a mig camí, la pàgina respecta on t'atures.
+- **Revisió:** prova automàtica amb la roda: desplaçaments petits tornen a la secció, i a partir d'uns 300 px la pàgina es queda on es deixa. Comprovació d'Oriol pendent.

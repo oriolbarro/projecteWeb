@@ -17,7 +17,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header);scroll-snap-type:y proximity}
-@media(min-width:801px) and (min-height:620px){html{scroll-snap-type:y mandatory}}
+/* Imant subtil: només encaixa la secció quan ja hi ets a prop (proximitat), tant en escriptori com en mòbil */
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;font-size:20px;line-height:1.35;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}::selection{background:var(--ink);color:var(--paper)}
 h1,h2,h3{margin:0;font-weight:400}
