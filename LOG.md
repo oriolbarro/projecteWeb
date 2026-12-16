@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-16 — Imant propi més fluid
+- Imant entre seccions fet amb JavaScript: només llisca suaument quan s'està a prop d'una secció i s'atura amb qualsevol gest. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-16 — Imant més subtil
 - L'imant del scroll passa d'obligatori a proximitat també en escriptori. Vegeu `docs/loops/01-portada-scroll.md`.
 

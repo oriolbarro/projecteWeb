@@ -80,3 +80,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol que l'imant entre secció i secció sigui més subtil.
 - **Canvi:** en escriptori l'imant era obligatori (sempre portava a la secció següent). Ara és de proximitat, com ja era en mòbil: només encaixa la secció quan ja hi ets a prop; si et quedes a mig camí, la pàgina respecta on t'atures.
 - **Revisió:** prova automàtica amb la roda: desplaçaments petits tornen a la secció, i a partir d'uns 300 px la pàgina es queda on es deixa. Comprovació d'Oriol pendent.
+
+## Ajust 2026-12-16 — Imant propi, més subtil i fluid
+- **Decideix Oriol:** l'imant encara ha de ser més subtil i més fluid.
+- **Canvi:** es treu el `scroll-snap` del navegador, que no deixa ajustar ni la força ni la velocitat, i es fa un imant amb JavaScript. Només actua quan deixes de fer scroll i la pàgina ha quedat a menys d'un 18 % de la pantalla de l'inici d'una secció (o del final de la pàgina): hi llisca amb una corba que frena molt suau (0,5–1,1 s segons la distància). Lluny de les seccions no fa res. Qualsevol gest nou (roda, tecla, tocar la pantalla) l'atura. Amb «reduir el moviment» no actua.
+- **Revisió:** proves automàtiques seguint la posició cada 100 ms: un moviment petit torna a la secció lliscant, a mig camí es queda quiet i a prop de la secció següent hi llisca. Sense errors. Comprovació d'Oriol pendent.

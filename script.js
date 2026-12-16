@@ -249,3 +249,52 @@ function requestDayNight() { if (!nightFrame) nightFrame = requestAnimationFrame
 window.addEventListener('scroll', updateDayNight, { passive: true }); // al mateix moment del scroll, sense retard
 window.addEventListener('resize', requestDayNight);
 updateDayNight();
+
+// Imant suau entre seccions: quan deixes de fer scroll i la pàgina ha quedat a prop de l'inici
+// d'una secció, hi llisca a poc a poc. Si et quedes lluny, no fa res. Qualsevol gest nou l'atura.
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = [...document.querySelectorAll('main > section')];
+  if (!sections.length) return;
+  let idleTimer = 0, glideFrame = 0, gliding = false;
+
+  const headerHeight = () => document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+  function targets() {
+    const offset = headerHeight();
+    const list = sections.map((section) => Math.round(section.getBoundingClientRect().top + window.scrollY - offset));
+    list.push(document.documentElement.scrollHeight - window.innerHeight); // el final de la pàgina (peu)
+    return list;
+  }
+  function stopGlide() { if (glideFrame) cancelAnimationFrame(glideFrame); glideFrame = 0; gliding = false; }
+  function glideTo(target) {
+    const start = window.scrollY, distance = target - start;
+    if (Math.abs(distance) < 2) return;
+    const duration = Math.min(1100, 520 + Math.abs(distance) * 0.9);
+    const t0 = performance.now();
+    gliding = true;
+    const html = document.documentElement;
+    const previous = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3); // surt de seguida i frena molt suau
+      window.scrollTo(0, start + distance * eased);
+      if (t < 1 && gliding) { glideFrame = requestAnimationFrame(step); return; }
+      html.style.scrollBehavior = previous; glideFrame = 0; gliding = false;
+    };
+    glideFrame = requestAnimationFrame(step);
+  }
+  function settle() {
+    if (gliding || reduce.matches || !document.documentElement.classList.contains('gate-skip') && document.querySelector('.gate:not([hidden])')) return;
+    const y = window.scrollY, reach = window.innerHeight * 0.18;
+    let best = null;
+    for (const t of targets()) if (Math.abs(t - y) < reach && (best === null || Math.abs(t - y) < Math.abs(best - y))) best = t;
+    if (best !== null) glideTo(best);
+  }
+  window.addEventListener('scroll', () => {
+    if (gliding) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(settle, 160);
+  }, { passive: true });
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, stopGlide, { passive: true }));
+})();
