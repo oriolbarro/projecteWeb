@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Canvi dia/nit del mapa d'un sol cop
+- Al mapa, el canvi entre dia i nit ja no fa cada element pel seu compte: el color nou s'obre en un cercle des del botó i cobreix panell i mapa alhora. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-18 — Barra de desplaçament del mapa
 - La barra per pujar i baixar del panell del mapa és ara una línia fina amb un tirador de tinta, sense fletxes, i canvia de color amb el mode Dia/Nit. Vegeu `docs/loops/02-mapa-scroll.md`.
 

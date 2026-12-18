@@ -57,3 +57,9 @@ La implementació dibuixa els recorreguts sobre el mapa quan els serveis cartogr
 - **Decideix Oriol:** vol la barra central per pujar i baixar diferent, més d'acord amb l'estètica de la web, i que segueixi el color de dia i de nit.
 - **Canvi:** a «El mapa» i «El teu mapa», la barra de desplaçament és una línia fina del color de les línies de la web amb un tirador arrodonit de tinta, sense fletxes; en passar-hi el cursor s'eixampla una mica. Fa servir els colors de la pàgina, així que en mode nit el tirador és crema. A Firefox es fa servir la barra fina del sistema amb els mateixos colors.
 - **Revisió:** captures a 1440 × 800 en mode dia i nit.
+
+## Ajust 2026-12-18 — Canvi dia/nit optimitzat
+- **Decideix Oriol:** vol optimitzar el canvi de color entre dia i nit al mapa.
+- **Problema:** cada part (capçalera, panell, targetes, mapa base, rutes) canviava amb el seu propi temps; el mapa base saltava de cop mentre el panell es fonia en 0,6 s, i a mig canvi es veien zones de dia i de nit barrejades.
+- **Canvi:** el botó Dia/Nit fa el canvi d'un sol cop amb una transició de vista del navegador: el color nou s'obre en un cercle des del botó i en 0,9 s cobreix tota la pàgina, panell i mapa alhora. El mapa base i les rutes es pinten sense transició pròpia i l'animació comença quan el mapa ja està dibuixat amb els colors nous. Si el navegador no té transicions de vista, o hi ha «reduir el moviment», canvia sense animació de cercle.
+- **Revisió:** captures a 1440 × 800 durant i després del canvi, en totes dues direccions; sense errors a la consola.

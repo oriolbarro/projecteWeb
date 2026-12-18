@@ -44,7 +44,7 @@ if (mapLibreAvailable) {
   mapElement.classList.add('map-unavailable');
   mapElement.innerHTML = '<p>El mapa no s\'ha pogut carregar ara mateix. Les targetes dels recorreguts sí que funcionen.</p>';
 }
-setupThemeButton(() => { if (mapReady) { applyMapTheme(map); colourTripLayers(); } });
+setupThemeButton(() => { if (mapReady) { const ready = applyMapTheme(map); colourTripLayers(); return ready; } });
 
 function themeColours() {
   return currentTheme() === 'night' ? { ink: '#FFFCF5', paper: '#1C1917' } : { ink: '#1C1917', paper: '#FFFCF5' };
@@ -81,11 +81,12 @@ function addTripLayers() {
 function colourTripLayers() {
   if (!mapReady || !map.getLayer('trip-halo')) return;
   const { ink, paper } = themeColours();
-  map.setPaintProperty('trip-halo', 'line-color', paper);
-  Object.keys(LINE_STYLE).forEach((mode) => map.setPaintProperty(`trip-${mode}`, 'line-color', ink));
-  map.setPaintProperty('trip-start', 'circle-color', ink); map.setPaintProperty('trip-start', 'circle-stroke-color', paper);
-  map.setPaintProperty('trip-end', 'circle-color', paper); map.setPaintProperty('trip-end', 'circle-stroke-color', ink);
-  map.setPaintProperty('trip-end-dot', 'circle-color', ink);
+  const set = (layer, prop, value) => { map.setPaintProperty(layer, prop + '-transition', {duration:0, delay:0}); map.setPaintProperty(layer, prop, value); };
+  set('trip-halo', 'line-color', paper);
+  Object.keys(LINE_STYLE).forEach((mode) => set(`trip-${mode}`, 'line-color', ink));
+  set('trip-start', 'circle-color', ink); set('trip-start', 'circle-stroke-color', paper);
+  set('trip-end', 'circle-color', paper); set('trip-end', 'circle-stroke-color', ink);
+  set('trip-end-dot', 'circle-color', ink);
 }
 
 function refreshMap() {

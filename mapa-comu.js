@@ -7,9 +7,10 @@ const MAP_THEMES = {
 };
 function currentTheme() { return document.body.classList.contains('map-night') ? 'night' : 'day'; }
 function applyMapTheme(map) {
-  if (!map || !map.getStyle()) return;
+  if (!map || !map.getStyle()) return Promise.resolve();
   const c = MAP_THEMES[currentTheme()];
-  const paint = (id, prop, value) => { try { map.setPaintProperty(id, prop, value); } catch (e) {} };
+  // Canvi immediat (sense la transició pròpia del mapa): l'animació la fa tota la pàgina alhora.
+  const paint = (id, prop, value) => { try { map.setPaintProperty(id, prop + '-transition', {duration:0, delay:0}); map.setPaintProperty(id, prop, value); } catch (e) {} };
   for (const layer of map.getStyle().layers) {
     const id = layer.id;
     if (layer.type === 'symbol' || id.startsWith('boundary')) { try { map.setLayoutProperty(id, 'visibility', 'none'); } catch (e) {} continue; }
@@ -23,6 +24,14 @@ function applyMapTheme(map) {
       paint(id, 'line-color', color);
     }
   }
+  // Es resol quan el mapa ja s'ha dibuixat amb els colors nous (o al cap de poc, per si de cas).
+  return new Promise(resolve => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    map.once('render', () => requestAnimationFrame(finish));
+    map.triggerRepaint();
+    setTimeout(finish, 250);
+  });
 }
 
 // Etiquetes pròpies amb la serif de la web (el mapa base no en mostra cap).
@@ -56,11 +65,29 @@ function syncThemeButton() {
   if (label) label.textContent = night ? 'Dia' : 'Nit';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', night ? '#1C1917' : '#FFFCF5');
 }
+// El canvi de dia a nit (i al revés) es fa d'un sol cop a tota la pàgina: el color nou
+// s'obre en un cercle des del botó i ho cobreix tot, panell i mapa alhora, sense parpelleig.
 function setupThemeButton(onChange) {
-  themeButton?.addEventListener('click', () => {
+  const swap = () => {
     document.body.classList.toggle('map-night');
     try { localStorage.setItem('camins-map-theme', currentTheme()); } catch (e) {}
-    syncThemeButton(); onChange?.();
+    syncThemeButton();
+    return Promise.resolve(onChange?.());
+  };
+  themeButton?.addEventListener('click', () => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce) { swap(); return; }
+    const r = themeButton.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    const vt = document.startViewTransition(swap);
+    vt.ready.then(() => root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 900, easing: 'cubic-bezier(.6,0,.25,1)', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {});
+    vt.finished.finally(() => root.classList.remove('theme-switching'));
   });
   syncThemeButton();
 }

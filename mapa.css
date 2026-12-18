@@ -218,3 +218,9 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 .map-page ::-webkit-scrollbar-thumb:hover,.map-page ::-webkit-scrollbar-thumb:active{border-width:4px}
 .map-page ::-webkit-scrollbar-corner{background:transparent}
 @supports not selector(::-webkit-scrollbar){.map-page *{scrollbar-width:thin;scrollbar-color:var(--ink) transparent}}
+
+/* Canvi dia/nit d'un sol cop (mapa-comu.js): mentre dura, cap element fa la seva pròpia transició */
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
