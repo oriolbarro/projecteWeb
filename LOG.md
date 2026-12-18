@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Barra de progrés amb dia i nit
+- La barra fina de la part superior de la portada ara canvia de color amb la nit (crema sobre tinta) i és una mica més gruixuda. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-18 — Interruptor Dia/Nit
 - Als dos mapes, el botó «Nit» és ara un interruptor amb l'estètica de la web: Dia · pastilla · Nit, amb una bola mig plena que llisca i gira. Vegeu `docs/loops/02-mapa-scroll.md`.
 

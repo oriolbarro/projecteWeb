@@ -112,3 +112,9 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol un cursor rodó que inverteixi el color en passar per sobre de les coses.
 - **Canvi:** `cursor.js` substitueix la fletxa per un cercle de 22 px amb `mix-blend-mode: difference`: sobre crema es veu fosc i sobre tinta, clar, i el text que travessa s'inverteix. Sobre enllaços, botons i targetes creix fins a 58 px; en clicar s'encongeix una mica; als camps de text torna el cursor de text normal. Funciona a la portada, a l'entrada i als dos mapes, de dia i de nit. En pantalles tàctils no s'activa.
 - **Revisió:** captures a 1440 × 900 sobre el títol i sobre el menú; sense errors a la consola.
+
+## Ajust 2026-12-18 — Barra de progrés amb dia i nit
+- **Decideix Oriol:** vol que la barra de càrrega de dalt canviï de color amb el dia i la nit.
+- **Problema:** la barra estava per sobre de les capes que fan la nit, així que de nit es quedava de color tinta sobre fons tinta i no es veia.
+- **Canvi:** la barra passa a estar just per sota de les capes de dia/nit (com la capçalera), de manera que de nit s'inverteix a crema i segueix exactament la transició del scroll. Passa d'1 a 2 px perquè es llegeixi millor.
+- **Revisió:** captures a 1440 × 900 a la portada (dia), la recerca (nit) i les preguntes (dia).
