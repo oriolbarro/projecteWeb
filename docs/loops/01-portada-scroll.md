@@ -97,3 +97,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
   - Difuminat: la junta dia/nit pot ocupar fins al 95 % de l'alçada quan passa pel mig de la pantalla (abans un 45 %) i segueix una corba suau (smoothstep) en lloc d'una línia recta. Amb la secció quieta, el color continua net.
   - Imant: en acabar el gest, sempre col·loca una secció. Si t'has mogut més d'un 10 % de la pantalla, va a la secció següent en aquella direcció (la més propera a on anaves); si gairebé no t'has mogut, torna a la d'on has sortit. Ho fa amb la mateixa inèrcia de la roda. Les posicions es calculen sense l'animació d'aparició, així que l'encaix és exacte.
 - **Revisió:** proves automàtiques: mig clic torna a la secció, un clic avall o amunt va a la següent o l'anterior, un gest llarg acaba a la més propera, AvPàg funciona; captures del degradat a cinc alçades. Sense errors. Comprovació d'Oriol pendent.
+
+## Ajust 2026-12-18 — Capçalera a les cantonades
+- **Decideix Oriol:** vol la capçalera a les cantonades.
+- **Canvi:** el nom de la web va a la cantonada esquerra i el menú a la dreta, amb un marge petit que creix amb la pantalla (de 20 a 56 px). S'aplica també a la capçalera del mapa i d'«El teu mapa».
+- **Revisió:** posicions mesurades a 390, 1440 i 2560 px a les tres pàgines: marge igual als dos costats i igual entre pàgines.

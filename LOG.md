@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Capçalera a les cantonades
+- El nom de la web i el menú van a les cantonades de la pantalla (abans seguien l'amplada del contingut). Igual a la portada i als dos mapes. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-16 — Adaptació a cada pantalla
 - Revisada la web en mòbils, tauletes, portàtils i pantalles grans. En pantalles de més de 1600 px tot escala amb l'amplada; amb el mòbil en horitzontal els mapes posen el panell al costat. Vegeu `docs/loops/02-mapa-scroll.md`.
 

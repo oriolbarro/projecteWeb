@@ -10,7 +10,7 @@
   --serif:'TimesNow-SemiLight','Newsreader','Times New Roman',serif;
   --sans:'Neue Montreal','Inter Tight','Helvetica Neue',Arial,sans-serif;
   --display:var(--serif);--body:var(--serif);
-  --page:1180px;--header:76px
+  --page:1180px;--header:76px;--corner:clamp(20px,2.2vw,56px)
 }
 @media(max-width:800px){:root{--header:68px}}
 @media(max-width:560px){:root{--header:60px}}
@@ -24,7 +24,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;padding:.7rem 1rem;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:12px;text-transform:uppercase}.skip-link:focus{top:1rem}
 
 /* Capçalera */
-.site-header{position:sticky;top:0;z-index:100;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:max(28px,calc((100vw - var(--page))/2));background:rgba(255,252,245,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.site-header{position:sticky;top:0;z-index:100;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--corner);background:rgba(255,252,245,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wordmark{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
 .main-nav{display:flex;gap:32px}.main-nav a{font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}.main-nav a:hover{border-color:var(--ink)}
 .menu-toggle,.mobile-nav{display:none}
