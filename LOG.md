@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Barra de desplaçament del mapa
+- La barra per pujar i baixar del panell del mapa és ara una línia fina amb un tirador de tinta, sense fletxes, i canvia de color amb el mode Dia/Nit. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-18 — Títol que es desfà en punts
 - En passar el cursor pel títol principal, les lletres que hi ha a prop es desfan en punts com els del globus i tornen a lloc quan el cursor marxa. Vegeu `docs/loops/01-portada-scroll.md`.
 

@@ -52,3 +52,8 @@ La implementació dibuixa els recorreguts sobre el mapa quan els serveis cartogr
   - A partir de 1600 px d'amplada, la portada i els mapes escalen amb la pantalla: amplada del contingut, capçalera, títols, menú, botons, peu, boleta del món (dibuixada a la resolució de la seva mida real), panell del mapa (fins a 720 px) i els seus textos. Per sota de 1600 px no canvia res.
   - Mòbil en horitzontal (pantalla baixa): els dos mapes passen a panell a l'esquerra i mapa a la dreta, com a l'ordinador.
 - **Revisió posterior:** captures automàtiques a totes les mides anteriors; sense desbordaments ni errors. Comprovació d'Oriol pendent.
+
+## Ajust 2026-12-18 — Barra de desplaçament amb l'estètica de la web
+- **Decideix Oriol:** vol la barra central per pujar i baixar diferent, més d'acord amb l'estètica de la web, i que segueixi el color de dia i de nit.
+- **Canvi:** a «El mapa» i «El teu mapa», la barra de desplaçament és una línia fina del color de les línies de la web amb un tirador arrodonit de tinta, sense fletxes; en passar-hi el cursor s'eixampla una mica. Fa servir els colors de la pàgina, així que en mode nit el tirador és crema. A Firefox es fa servir la barra fina del sistema amb els mateixos colors.
+- **Revisió:** captures a 1440 × 800 en mode dia i nit.

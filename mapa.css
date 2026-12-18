@@ -207,3 +207,14 @@ html:has(.map-page){scroll-snap-type:none}.map-layout>.map-stage{scroll-snap-ali
 
 /* Capçalera a les cantonades, igual que a la portada */
 .map-header{padding-inline:var(--corner)}
+
+/* Barra de desplaçament amb l'estètica de la web: línia fina i tirador de tinta.
+   Fa servir --ink i --rule, que s'intercanvien en mode nit. */
+.map-page ::-webkit-scrollbar{width:13px;height:13px}
+.map-page ::-webkit-scrollbar-button{display:none;width:0;height:0}
+.map-page ::-webkit-scrollbar-track{background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+.map-page ::-webkit-scrollbar-track:horizontal{background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.map-page ::-webkit-scrollbar-thumb{background:var(--ink);background-clip:padding-box;border:5px solid transparent;border-radius:99px;min-height:48px}
+.map-page ::-webkit-scrollbar-thumb:hover,.map-page ::-webkit-scrollbar-thumb:active{border-width:4px}
+.map-page ::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.map-page *{scrollbar-width:thin;scrollbar-color:var(--ink) transparent}}
