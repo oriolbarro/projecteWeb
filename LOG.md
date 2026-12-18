@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Cursor rodó que inverteix el color
+- A les tres pàgines, el cursor és un cercle que inverteix el color del que té a sota; creix sobre enllaços i botons. Només amb ratolí o trackpad. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-18 — Canvi dia/nit del mapa d'un sol cop
 - Al mapa, el canvi entre dia i nit ja no fa cada element pel seu compte: el color nou s'obre en un cercle des del botó i cobreix panell i mapa alhora. Vegeu `docs/loops/02-mapa-scroll.md`.
 

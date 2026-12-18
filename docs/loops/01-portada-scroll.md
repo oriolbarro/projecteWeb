@@ -107,3 +107,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol que el títol principal es descompongui parcialment en boletes, com les del globus, quan hi passa el cursor.
 - **Canvi:** `hero-dots.js` converteix les lletres en una graella de punts. Al voltant del cursor el text s'esvaeix i apareixen els punts, que s'aparten i tornen a lloc amb una molla suau quan el cursor marxa. Només afecta una zona petita del títol. Amb «reduir el moviment» no s'activa.
 - **Revisió:** captures a 1440 × 900 abans, durant i després del pas del cursor; sense errors a la consola. La comprovació al navegador d'Oriol queda pendent.
+
+## Ajust 2026-12-18 — Cursor rodó que inverteix el color
+- **Decideix Oriol:** vol un cursor rodó que inverteixi el color en passar per sobre de les coses.
+- **Canvi:** `cursor.js` substitueix la fletxa per un cercle de 22 px amb `mix-blend-mode: difference`: sobre crema es veu fosc i sobre tinta, clar, i el text que travessa s'inverteix. Sobre enllaços, botons i targetes creix fins a 58 px; en clicar s'encongeix una mica; als camps de text torna el cursor de text normal. Funciona a la portada, a l'entrada i als dos mapes, de dia i de nit. En pantalles tàctils no s'activa.
+- **Revisió:** captures a 1440 × 900 sobre el títol i sobre el menú; sense errors a la consola.

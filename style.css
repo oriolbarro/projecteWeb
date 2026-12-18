@@ -146,3 +146,14 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
 .hero h1.has-dots{position:relative}
 .hero-title-text{display:block;-webkit-mask-image:radial-gradient(circle at var(--mx,-9999px) var(--my,-9999px),transparent calc(var(--mr,0px) * .55),#000 var(--mr,0px));mask-image:radial-gradient(circle at var(--mx,-9999px) var(--my,-9999px),transparent calc(var(--mr,0px) * .55),#000 var(--mr,0px))}
 .hero-dots{position:absolute;pointer-events:none;z-index:1}
+
+/* Cursor rodó que inverteix el color (cursor.js) */
+.cursor-dot{position:fixed;left:0;top:0;z-index:2147483000;width:22px;height:22px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .25s cubic-bezier(.2,.7,.2,1),height .25s cubic-bezier(.2,.7,.2,1),opacity .2s ease;will-change:transform}
+.cursor-dot.is-visible{opacity:1}
+.cursor-dot.is-link{width:58px;height:58px}
+.cursor-dot.is-down{width:16px;height:16px}
+.cursor-dot.is-link.is-down{width:46px;height:46px}
+.cursor-dot.is-text{width:6px;height:6px;opacity:0}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html.has-cursor input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),html.has-cursor textarea{cursor:text!important}
+@media(prefers-reduced-motion:reduce){.cursor-dot{transition:opacity .2s ease}}

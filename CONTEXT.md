@@ -6,6 +6,7 @@ Web estàtica en català sobre mobilitat quotidiana a Barcelona. La portada pres
 ## Pàgines i fitxers
 - `index.html`: portada editorial amb navegació fixa, seccions de recerca i globus interactiu que obre el mapa. Abans de la portada hi ha una pàgina d'entrada amb un globus gran que gira; en clicar-lo s'entra a la web.
 - `gate.js` i `globe-dots.js`: pàgina d'entrada i punts de terra del globus gran (generats a partir de Natural Earth, domini públic).
+- `cursor.js`: cursor rodó que inverteix el color, compartit per les tres pàgines.
 - `hero-dots.js`: efecte del títol principal, que es desfà en punts sota el cursor.
 - `style.css` i `script.js`: identitat visual, adaptació a pantalles petites, navegació i interaccions de portada.
 - `mapa.html`, `mapa.css` i `mapa.js`: mapa, filtres, targetes de ruta, línies i extrems dels trajectes, temps orientatius i escala comparativa de sostenibilitat.
