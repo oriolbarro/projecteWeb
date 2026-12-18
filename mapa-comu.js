@@ -60,9 +60,7 @@ function addPlaceLabels(map, mapElement) {
 const themeButton = document.querySelector('.map-theme');
 function syncThemeButton() {
   const night = currentTheme() === 'night';
-  themeButton?.setAttribute('aria-pressed', String(night));
-  const label = themeButton?.querySelector('.map-theme-label');
-  if (label) label.textContent = night ? 'Dia' : 'Nit';
+  themeButton?.setAttribute('aria-checked', String(night));
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', night ? '#1C1917' : '#FFFCF5');
 }
 // El canvi de dia a nit (i al revés) es fa d'un sol cop a tota la pàgina: el color nou
@@ -77,7 +75,7 @@ function setupThemeButton(onChange) {
   themeButton?.addEventListener('click', () => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduce) { swap(); return; }
-    const r = themeButton.getBoundingClientRect();
+    const r = (themeButton.querySelector('.mt-knob') || themeButton).getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const root = document.documentElement;

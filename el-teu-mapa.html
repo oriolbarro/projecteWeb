@@ -8,9 +8,9 @@
   <title>El teu mapa — Camins de cada dia</title>
   <link rel="stylesheet" href="style.css?v=cursor-20261218">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css">
-  <link rel="stylesheet" href="mapa.css?v=vt-20261218">
+  <link rel="stylesheet" href="mapa.css?v=switch-20261218">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js" defer></script>
-  <script src="mapa-comu.js?v=vt-20261218" defer></script>
+  <script src="mapa-comu.js?v=switch-20261218" defer></script>
   <script src="el-teu-mapa.js?v=vt-20261218" defer></script>
   <script src="cursor.js?v=cursor-20261218" defer></script>
 </head>
@@ -18,7 +18,7 @@
   <script>try{if(localStorage.getItem('camins-map-theme')==='night')document.body.classList.add('map-night')}catch(e){}</script>
   <header class="map-header">
     <a class="map-back" href="index.html"><span aria-hidden="true">←</span> Tornar a la web</a>
-    <div class="map-header-right"><button class="map-theme" type="button" aria-pressed="false"><span class="map-theme-icon" aria-hidden="true"></span><span class="map-theme-label">Nit</span></button><a class="map-brand" href="mapa.html"><span class="map-brand-long">ELS MEUS RECORREGUTS ↗</span><span class="map-brand-short">Els meus ↗</span></a></div>
+    <div class="map-header-right"><button class="map-theme" type="button" role="switch" aria-checked="false" aria-label="Mode nit"><span class="mt-label mt-day" aria-hidden="true">Dia</span><span class="mt-track" aria-hidden="true"><span class="mt-knob"></span></span><span class="mt-label mt-night" aria-hidden="true">Nit</span></button><a class="map-brand" href="mapa.html"><span class="map-brand-long">ELS MEUS RECORREGUTS ↗</span><span class="map-brand-short">Els meus ↗</span></a></div>
   </header>
   <main class="map-layout">
     <aside class="route-panel">

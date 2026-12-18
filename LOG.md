@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Interruptor Dia/Nit
+- Als dos mapes, el botó «Nit» és ara un interruptor amb l'estètica de la web: Dia · pastilla · Nit, amb una bola mig plena que llisca i gira. Vegeu `docs/loops/02-mapa-scroll.md`.
+
 ## 2026-12-18 — Cursor rodó que inverteix el color
 - A les tres pàgines, el cursor és un cercle que inverteix el color del que té a sota; creix sobre enllaços i botons. Només amb ratolí o trackpad. Vegeu `docs/loops/01-portada-scroll.md`.
 
