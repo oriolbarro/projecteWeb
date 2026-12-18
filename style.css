@@ -141,3 +141,8 @@ main>section{scroll-snap-align:start;min-height:calc(100svh - var(--header));dis
   .footer-top{font-size:max(11px,.64vw)}
   .gate-hint{font-size:max(12px,.66vw)}
 }
+
+/* Títol principal que es desfà en punts sota el cursor (hero-dots.js) */
+.hero h1.has-dots{position:relative}
+.hero-title-text{display:block;-webkit-mask-image:radial-gradient(circle at var(--mx,-9999px) var(--my,-9999px),transparent calc(var(--mr,0px) * .55),#000 var(--mr,0px));mask-image:radial-gradient(circle at var(--mx,-9999px) var(--my,-9999px),transparent calc(var(--mr,0px) * .55),#000 var(--mr,0px))}
+.hero-dots{position:absolute;pointer-events:none;z-index:1}

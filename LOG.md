@@ -1,5 +1,8 @@
 # LOG del procés
 
+## 2026-12-18 — Títol que es desfà en punts
+- En passar el cursor pel títol principal, les lletres que hi ha a prop es desfan en punts com els del globus i tornen a lloc quan el cursor marxa. Vegeu `docs/loops/01-portada-scroll.md`.
+
 ## 2026-12-18 — Capçalera a les cantonades
 - El nom de la web i el menú van a les cantonades de la pantalla (abans seguien l'amplada del contingut). Igual a la portada i als dos mapes. Vegeu `docs/loops/01-portada-scroll.md`.
 

@@ -102,3 +102,8 @@ La implementació és al codi de la portada. Cal registrar qualsevol ajust que a
 - **Decideix Oriol:** vol la capçalera a les cantonades.
 - **Canvi:** el nom de la web va a la cantonada esquerra i el menú a la dreta, amb un marge petit que creix amb la pantalla (de 20 a 56 px). S'aplica també a la capçalera del mapa i d'«El teu mapa».
 - **Revisió:** posicions mesurades a 390, 1440 i 2560 px a les tres pàgines: marge igual als dos costats i igual entre pàgines.
+
+## Ajust 2026-12-18 — Títol que es desfà en punts
+- **Decideix Oriol:** vol que el títol principal es descompongui parcialment en boletes, com les del globus, quan hi passa el cursor.
+- **Canvi:** `hero-dots.js` converteix les lletres en una graella de punts. Al voltant del cursor el text s'esvaeix i apareixen els punts, que s'aparten i tornen a lloc amb una molla suau quan el cursor marxa. Només afecta una zona petita del títol. Amb «reduir el moviment» no s'activa.
+- **Revisió:** captures a 1440 × 900 abans, durant i després del pas del cursor; sense errors a la consola. La comprovació al navegador d'Oriol queda pendent.
